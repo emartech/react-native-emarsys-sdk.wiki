@@ -19,18 +19,19 @@
 	- [3. Set Event Handler](#3-set-event-handler "Set Event Handler")
 
 - [Predict](#predict "Predict")
-	- [1. Track Cart](#1-track-cart "Track Cart")
-	- [2. Track Purchase](#2-track-purchase "Track Purchase")
-	- [3. Track Item View](#3-track-item-view "Track Item View")
-	- [4. Track Category View](#4-track-category-view "Track Category View")
-	- [5. Track Search Term](#5-track-search-term "Track Search Term")
-	- [6. Track Tag](#6-track-tag "Track Tag")
-	- [7. Recommended Products](#7-recommend-products "Recommended Products")
-		- [7.1. Recommendation Logic](#71-recommendation-logic "Recommendation Logic")
-		- [7.2. Recommendation Query](#72-recommendation-query "Recommendation Query")
-		- [7.3. Recommendation Limit](#73-recommendation-limit "Recommendation Limit")
-		- [7.4. Recommendation Filters](#74-recommendation-filters "Recommendation Filters")
-	- [8. Track Recommendation Click](#8-track-recommendation-click "Track Recommendation Click")
+	- [1. Initialization](#1-initialization "Initialization")
+	- [2. Track Cart](#2-track-cart "Track Cart")
+	- [3. Track Purchase](#3-track-purchase "Track Purchase")
+	- [4. Track Item View](#4-track-item-view "Track Item View")
+	- [5. Track Category View](#5-track-category-view "Track Category View")
+	- [6. Track Search Term](#6-track-search-term "Track Search Term")
+	- [7. Track Tag](#7-track-tag "Track Tag")
+	- [8. Recommended Products](#8-recommend-products "Recommended Products")
+		- [8.1. Logic](#81-logic "Logic")
+		- [8.2. Query](#82-query "Query")
+		- [8.3. Limit](#83-limit "Limit")
+		- [8.4. Filters](#84-filters "Filters")
+	- [9. Track Recommendation Click](#9-track-recommendation-click "Track Recommendation Click")
 
 - [DeepLink](#deeplink "DeepLink")
 	- [1. Track Deep Link](#1-track-deep-link "Track Deep Link")
@@ -373,13 +374,15 @@ async trackTag() {
 }
 ```
 
-### 8. Recommend Products
+### 8. Recommended Products
+
+#### 8.1 Logic
 
 With the Emarsys SDK you can ask for product recommendations based on different recommendation logics.
 
 > `Note`
 >
-> For more information of the recommender logics, please visit [the official documentation].(https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
+> For more information of the recommender logics, please visit [documentation](https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation").
 
 The currently supported logics are:
 - SEARCH - based on searchTerm
@@ -391,27 +394,27 @@ The currently supported logics are:
 - PERSONAL - based on current browsing and activity
 - HOME - based on most recent browsing behaviour
 
-query - Query string extends recommended logics.
-limit - You can limit the number of recommended products received by defining a limit. This is an optional parameter, by default its value is 5.
+#### 8.2 Query
 
-	  * @param required array cartItems - Array of cartItems, can be empty.
-	  * 	@param itemId - cartItem ID.
-	  *		@param price - cartItem price.
-	  * 	@param quantity - cartItem quantity.
-	  * 
-	  * 	Empty cart:
-	  * 	let cartItems = []
+Query string parameter extends recommended logics.
 
-	  * @param required object filters - You can filter product recommendations with the SDK by building RecommendationFilters. , please visit [https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude the official documentation].(https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
-	  * 	@param required string type - There are two types of filters: exclude or include.
-	  * 	@param required string field - String extends Type of recommended logics.
-	  * 	@param required string comparison - In every case there are four types of comparators you can use to compare your chosen field to expectations:
-	  * 		is - checking if the field is matching the value
-	  * 		in - any of the values has a match with the field
-	  * 		has - One of the field values is equal to expectation value (applicable only to fields containing multiple values)
-	  * 		overlaps - One or more of the field values are found in expectation values (applicable only to fields containing multiple values)	  
-	  * 	@param required string/array expectations - String/Array of strings extends Comparison of recommended logics.
+#### 8.3 Limit
 
+You can limit the number of recommended products received by defining a limit.
+
+#### 8.4 Filters
+
+You can filter product recommendations with the SDK by building RecommendationFilters. 
+
+
+- type (String)- There are two types of filters: exclude or include.
+- field (String) - This argument extends Type of recommended logics.
+- comparison (String) - In every case there are four types of comparators you can use to compare your chosen field to expectations:
+	- is - checking if the field is matching the value.
+	- in - any of the values has a match with the field.
+	- has - One of the field values is equal to expectation value (applicable only to fields containing multiple values).
+	- overlaps - One or more of the field values are found in expectation values (applicable only to fields containing multiple values).
+- expectations - (String/Array of strings) - This argument extends Comparison of recommended logics.
 
 ```javascript
 async recommendProducts() {
@@ -427,8 +430,8 @@ async recommendProducts() {
 
 ```javascript
 async recommendProductsQuery() {
-	let logic = "POPULAR"; /*<string>*/
-	let query = "Shoes>Pump"; /*<string>*/
+	let logic = "POPULAR";
+	let query = "Shoes>Pump";
 
 	try {
 		let result = await EmarsysWrapper.recommendProductsQuery(logic, query);
@@ -440,13 +443,13 @@ async recommendProductsQuery() {
 
 ```javascript
 async recommendProductsCartItems() {
-	let logic = "CART"; /*<string>*/
+	let logic = "CART";
 	let cartItems = [{
-		itemId: "103", /*<string>*/
+		itemId: "103",
 		price: 9.22,
 		quantity: 2.4,
 	}, {
-		itemId: "108", /*<string>*/
+		itemId: "108",
 		price: 89.99,
 		quantity: 6.5,
 	}];
@@ -461,7 +464,7 @@ async recommendProductsCartItems() {
 
 ```javascript
 async recommendProductsLimit() {
-	let logic = "RELATED"; /*<string>*/
+	let logic = "RELATED";
 	let limit = 1;
 
 	try {
@@ -474,8 +477,8 @@ async recommendProductsLimit() {
 
 ```javascript
 async recommendProductsQueryLimit() {
-	let logic = "POPULAR"; /*<string>*/
-	let query = "Shoes>Pump"; /*<string>*/
+	let logic = "POPULAR";
+	let query = "Shoes>Pump";
 	let limit = 2;
 
 	try {
@@ -623,32 +626,35 @@ async recommendProductsCartItemsLimitFilters() {
 ```
 
 ### 9. Track Recommendation Click
+
+The Emarsys SDK doesn't track automatically recommendationClicks, so you have to call manually trackRecommendationClick when an interaction happens with any of the recommended products.
+
 ```javascript
 async trackRecommendationClick() {
 	let product = {
-		productId: "productId", //String
-		title: "title", //String
-		linkUrl: "http://linkUrl.com/test", //URL
-		feature: "feature", //String
-		cohort: "awesome", //String
-		imageUrl: "http://productURL.com/imageUrl", //URL
-		zoomImageUrl: "http://productURL.com/zoomImageUrl", //URL
-		categoryPath: "productCategoryPath", //String
-		productDescription: "productDescription", //String
-		album: "productAlbum", //String
-		actor: "productActor", //String
-		artist: "productArtist", //String
-		author: "productAuthor", //String
-		brand: "productBrand", //String
+		productId: "productId",
+		title: "title", 
+		linkUrl: "http://linkUrl.com/test",
+		feature: "feature",
+		cohort: "awesome",
+		imageUrl: "http://productURL.com/imageUrl", 
+		zoomImageUrl: "http://productURL.com/zoomImageUrl",
+		categoryPath: "productCategoryPath",
+		productDescription: "productDescription",
+		album: "productAlbum",
+		actor: "productActor",
+		artist: "productArtist",
+		author: "productAuthor",
+		brand: "productBrand",
 		customFields: {
-			productTestKey1: "productTestValue1", //<String, String>
-			productTestKey2: "productTestValue2", //<String, String>
-			productTestKey3: "productTestValue3", //<String, String>
+			productTestKey1: "productTestValue1",
+			productTestKey2: "productTestValue2",
+			productTestKey3: "productTestValue3",
 		},
-		available: true, //Boolean
-		price: 45.67, //Float
-		msrp: 2.45, //Float
-		year: 2019, //Integer
+		available: true,
+		price: 45.67, 
+		msrp: 2.45, 
+		year: 2019, 
 	};
 
 	try {
@@ -661,6 +667,8 @@ async trackRecommendationClick() {
 
 
 ## DeepLink
+
+In order to track email link clicks that open the application directly with the Emarsys SDK, you need to call trackDeepLink.
 
 ### 1. Track Deep Link
 ```javascript
@@ -708,6 +716,9 @@ async changeMerchantId() {
 ```
 
 ### 3. Get ApplicationCode
+
+Provides what is the actual applicationCode set in the SDK.
+
 ```javascript
 async getApplicationCode() {
 	try {
@@ -719,6 +730,9 @@ async getApplicationCode() {
 ```
 
 ### 4. Get MerchantId
+
+Provides what is the actual merchantId set in the SDK.
+
 ```javascript
 async getMerchantId() {
 	try {
@@ -730,6 +744,9 @@ async getMerchantId() {
 ```
 
 ### 5. Get ContactFieldId
+
+Provides what is the actual contactFieldId set in the SDK.
+
 ```javascript
 async getContactFieldId() {
 	try {
