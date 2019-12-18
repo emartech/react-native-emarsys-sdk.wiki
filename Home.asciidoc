@@ -1,5 +1,64 @@
-## Usage
-```javascript
-import EmarsysWrapper from "react-native-emarsys-wrapper"
+#### Contents
 
-```
+- [Initialization](#initialization "Initialization")
+    - [init](#init "init")
+    - [setContact](#setcontact "setContact")
+    - [Init](#init "Init")
+    - [Init](#init "Init")
+
+## Initialization
+
+### Init
+
+	```
+	import EmarsysWrapper from "react-native-emarsys-wrapper";
+	
+	async wrapperInit() {
+		let applicationCode = "applicationCode"
+		let contactFieldId = 0000
+		let predictMerchantId = "predictMerchantId"
+
+		try {
+			let config = await EmarsysWrapper.init(applicationCode, contactFieldId, predictMerchantId)
+		} catch (e) {
+			console.log(e)
+		}
+	}	
+	```
+
+### setContact
+### clearContact
+### trackCustomEvent
+
+## Push
+
+### setPushToken
+### clearPushToken
+### trackMessageOpen
+
+## InApp
+
+4.1 pause
+4.2 resume
+4.3 setEventHandler
+
+## Predict
+
+5.1 Initialization
+5.2 trackCart
+5.3 trackPurchase
+5.4 trackItemView
+5.5 trackCategoryView
+5.6 trackSearchTerm
+5.7 trackTag
+5.8 recommendProducts
+5.8.1 recommendationLogic
+5.8.2 recommendationFilters
+5.8.3 limit
+5.8.4 productsBlock
+5.9 trackRecommendationClick
+5.10 variants
+
+## DeepLink
+
+## ApplicationCode and merchantId change
