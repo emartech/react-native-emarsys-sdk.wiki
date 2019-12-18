@@ -673,8 +673,6 @@ In order to track email link clicks that open the application directly with the 
 ### 1. Track Deep Link
 ```javascript
 async trackDeepLink(url) {
-	if (!url) return false;
-
 	try {
 		let result = await EmarsysWrapper.trackDeepLink(url);
 	} catch (e) {
