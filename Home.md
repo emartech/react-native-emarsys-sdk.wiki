@@ -126,7 +126,7 @@ async trackCustomEvent() {
 }
 ```
 
-### 4. Event Handler
+### 5. Event Handler
 
 ## iOS
 In order to react to an event triggered by push notification or in-app message, you need to implement the EMSEventHandler protocol in the AppDelegate.
