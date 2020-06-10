@@ -1,4 +1,4 @@
-
+* 
 #### Contents
 
 - [Usage](#usage "Usage")
@@ -7,7 +7,7 @@
 	- [2. Set Contact](#2-set-contact "Set Contact")
 	- [3. Clear Contact](#3-clear-contact "Clear Contact")
 	- [4. Track Custom Event](#4-track-custom-event "Track Custom Event")
-        - [5. Event Handler](#5-event-handler "Event Handler")
+	- [5. Event Handler](#5-event-handler "Event Handler")
         
 
 - [Push](#push "Push")
