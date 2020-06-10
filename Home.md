@@ -8,6 +8,7 @@
 	- [3. Clear Contact](#3-clear-contact "Clear Contact")
 	- [4. Track Custom Event](#4-track-custom-event "Track Custom Event")
         - [5. Event Handler](#5-event-handler "Event Handler")
+        
 
 - [Push](#push "Push")
 	- [1. Set Push Token](#1-set-push-token "Set Push Token")
