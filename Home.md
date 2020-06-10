@@ -67,6 +67,43 @@ EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
 ```
 
 ## Android
+
+### Firebase
+
+Follow Google's instructions to add the Google Play Services gradle plugin to your project: https://developers.google.com/android/guides/google-services-plugin
+
+In order for push notifications to work, you need to obtain Firebase Cloud Messaging credentials for your app. Follow the instruction for the native SDK here: https://github.com/emartech/android-emarsys-sdk/wiki/Obtaining-Firebase-Cloud-Messaging-credentials, then copy the `google-services.json` file to the `android/app` directory of your React Native project.
+
+### Emarsys SDK dependency
+
+For the SDK initialization to work, an Emarsys SDK version corresponding to the one used by the wrapper has to be added to the Android project as a dependency. In the `dependencies` section of the `android/app/build.gradle`, add:
+
+```groovy
+dependencies {
+	implementation "com.emarsys:emarsys-sdk:2.4.1"
+}
+```
+
+### Messaging service
+
+When the push token arrives from Firebase, we need to set it using `Emarsys.push.setPushToken()`. The recommended way of using the Android SDK is to enable the SDK to automatically handle `setPushToken` and `trackMessageOpen` calls for you, please register the service in your `android/app/AndroidManifest.xml` file.
+
+```xml
+<service android:name="com.emarsys.service.EmarsysMessagingService">
+  <intent-filter>
+	<action android:name="com.google.firebase.MESSAGING_EVENT"/>
+  </intent-filter>
+</service>
+```
+
+Additionally, you can set a custom notification icon, by specifying it as a meta-data in your application tag:
+
+```xml
+<meta-data
+android:name="com.emarsys.mobileengage.small_notification_icon"
+android:resource="@drawable/notification_icon"
+>
+```
 For receiving push notifications in the background to work, the SDK has to be initialised in the `onCreate` method of the `MainApplication.java` file.
 
 ```java
