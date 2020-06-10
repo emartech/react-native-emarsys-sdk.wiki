@@ -53,7 +53,7 @@ import EmarsysWrapper from "react-native-emarsys-wrapper";
 ## Initialization
 
 ### 1. Init
-Emarsys setup should be done nativity to ensure `setup` method is the first thing to be called. 
+Emarsys setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
 
 ## iOS
 It should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
