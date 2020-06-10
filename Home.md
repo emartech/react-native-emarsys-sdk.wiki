@@ -155,7 +155,7 @@ Add `handlerEvent` function.
 ```
 - (void)handleEvent:(NSString *)eventName
             payload:(nullable NSDictionary<NSString *, NSObject *> *)payload {
-  
+  // Handle event here.
 }
 ```
 ## Android
