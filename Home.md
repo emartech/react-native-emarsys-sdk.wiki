@@ -1,4 +1,3 @@
-* 
 #### Contents
 
 - [Usage](#usage "Usage")
@@ -54,27 +53,37 @@ import EmarsysWrapper from "react-native-emarsys-wrapper";
 ## Initialization
 
 ### 1. Init
+Emarsys setup should be done nativity to ensure `setup` method is the first thing to be called. 
 
-To configure the SDK, the following has to be done before using.
+## iOS
+It should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
+```
+EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
+  [builder setMobileEngageApplicationCode:@"EMSXX-XXXXX"]; // your application code
+  [builder setContactFieldId:@0000000000]; // contact identifier field ID
+  [builder setMerchantId:@"XXXXXXXXXXXXX"];  // predict merchant ID
+}];
+[Emarsys setupWithConfig:config];
+```
 
-> `Note`
->
-> applicationCode: is needed if you want to use Mobile Engage features
->
-> predictMerchantId: is needed if you want to use Predict features
+## Android
+For receiving push notifications in the background to work, the SDK has to be initialised in the `onCreate` method of the `MainApplication.java` file.
 
-```javascript
-async init() {
-	let applicationCode = "applicationCode";
-	let contactFieldId = 123;
-	let predictMerchantId = "predictMerchantId";
-	try {
-		let config = await EmarsysWrapper.init(applicationCode, contactFieldId, predictMerchantId);
-	} catch (e) {
-		console.log(e);
-	}
+```java
+public void onCreate() {
+  super.onCreate();
+  SoLoader.init(this, /* native exopackage */ false);
+  EmarsysConfig config = new EmarsysConfig.Builder()
+	.application(this)
+	.mobileEngageApplicationCode("EMSAA-00000") // your application code
+	.contactFieldId(0000000000) // contact identifier field ID
+	.predictMerchantId("XXXXXXXXXXXXX") // predict merchant ID
+	.build();
+  Emarsys.setup(config);
+  createNotificationChannels();
 }
 ```
+
 
 ### 2. Set Contact
 
