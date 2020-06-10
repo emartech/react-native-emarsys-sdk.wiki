@@ -129,9 +129,9 @@ async trackCustomEvent() {
 ### 5. Event Handler
 
 ## iOS
-In order to react to an event triggered by push notification or in-app message, you need to implement the EMSEventHandler protocol in the AppDelegate.
+In order to react to an event triggered by push notification or in-app message, you need to implement the `EMSEventHandler` protocol in the `AppDelegate`.
 
-Import EMSEventHandler in AppDelegate.h
+Import `EMSEventHandler` in `AppDelegate.h`.
 ```#import <React/RCTBridgeDelegate.h>
 #import <UIKit/UIKit.h>
 #import <EmarsysSDK/EMSEventHandler.h>
@@ -143,14 +143,15 @@ Import EMSEventHandler in AppDelegate.h
 @end
 ```
 
-Set EventHandler for push and in-app messages.
+Set `EventHandler` for push and in-app messages.
 ```Emarsys.inApp.eventHandler = self;
 Emarsys.notificationCenterDelegate.eventHandler = self;
 UNUserNotificationCenter.currentNotificationCenter.delegate = Emarsys.notificationCenterDelegate;
 ```
 
-Add handlerEvent function.
-```- (void)handleEvent:(NSString *)eventName
+Add `handlerEvent` function.
+```
+- (void)handleEvent:(NSString *)eventName
             payload:(nullable NSDictionary<NSString *, NSObject *> *)payload {
   
 }
@@ -165,6 +166,7 @@ public void onCreate() {
   Emarsys.getPush().setNotificationEventHandler(this);
   Emarsys.getPush().setSilentMessageEventHandler(this);
 }
+```
 
 Then make sure the `MainApplication` class implements the `com.emarsys.mobileengage.api.event.EventHandler` interface:
 
