@@ -55,9 +55,11 @@ import EmarsysWrapper from "react-native-emarsys-wrapper";
 ### 1. Init
 Emarsys setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
 
+Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
+
 ## iOS
 It should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
-```
+```objective-c
 EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
   [builder setMobileEngageApplicationCode:@"EMSXX-XXXXX"]; // your application code
   [builder setContactFieldId:@0000000000]; // contact identifier field ID
@@ -80,7 +82,7 @@ For the SDK initialization to work, an Emarsys SDK version corresponding to the 
 
 ```groovy
 dependencies {
-	implementation "com.emarsys:emarsys-sdk:2.4.1"
+	implementation "com.emarsys:emarsys-sdk:2.5.4"
 }
 ```
 
@@ -177,52 +179,48 @@ async trackCustomEvent() {
 ### 5. Event Handler
 
 ## iOS
-In order to react to an event triggered by push notification or in-app message, you need to implement the `EMSEventHandler` protocol in the `AppDelegate`.
+In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `didFinishLaunchingWithOptions` method of the `AppDelegate`.
 
-Import `EMSEventHandler` in `AppDelegate.h`.
-```#import <React/RCTBridgeDelegate.h>
-#import <UIKit/UIKit.h>
-#import <EmarsysSDK/EMSEventHandler.h>
+```objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+  //...  
+  [Emarsys setupWithConfig:config];
+  
+  RNEmarsysEventHandler *rnEMSEventHandler = [RNEmarsysEventHandler allocWithZone: nil];
+  Emarsys.inApp.eventHandler = rnEMSEventHandler;
+  Emarsys.notificationCenterDelegate.eventHandler = rnEMSEventHandler;
+  Emarsys.push.silentMessageEventHandler = rnEMSEventHandler;
+  Emarsys.geofence.eventHandler = rnEMSEventHandler;
+  UNUserNotificationCenter.currentNotificationCenter.delegate = Emarsys.notificationCenterDelegate;
 
-@interface AppDelegate : UIResponder <UIApplicationDelegate, RCTBridgeDelegate, EMSEventHandler>
-
-@property (nonatomic, strong) UIWindow *window;
-
-@end
-```
-
-Set `EventHandler` for push and in-app messages.
-```Emarsys.inApp.eventHandler = self;
-Emarsys.notificationCenterDelegate.eventHandler = self;
-UNUserNotificationCenter.currentNotificationCenter.delegate = Emarsys.notificationCenterDelegate;
-```
-
-Add `handlerEvent` function.
-```
-- (void)handleEvent:(NSString *)eventName
-            payload:(nullable NSDictionary<NSString *, NSObject *> *)payload {
-  // Handle event here.
+  return YES;
 }
 ```
 ## Android
-To use push or silent notification event handlers, in the `onCreate` method of the `MainApplication.java` file, add:
+In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `onCreate` method of the `MainApplication.java` file.
 
 ```java
 public void onCreate() {
   super.onCreate();
   // ...
-  Emarsys.getPush().setNotificationEventHandler(this);
-  Emarsys.getPush().setSilentMessageEventHandler(this);
+  // Has to come after SoLoader.init
+  RNEmarsysEventHandler eventHandler = RNEmarsysEventHandler.getInstance();
+  Emarsys.getInApp().setEventHandler(eventHandler);
+  Emarsys.getPush().setNotificationEventHandler(eventHandler);
+  Emarsys.getPush().setSilentMessageEventHandler(eventHandler);
+  Emarsys.getGeofence().setEventHandler(eventHandler);
 }
 ```
 
-Then make sure the `MainApplication` class implements the `com.emarsys.mobileengage.api.event.EventHandler` interface:
+### setEventHandler
+Add `setEventHandler` to your `App.js` constructor.
 
-```java
-@Override
-public void handleEvent(@NotNull Context context, @NotNull String s, @Nullable JSONObject jsonObject) {
-  // Handle event here.
-
+```javascript
+constructor() {
+  super();
+  Emarsys.setEventHandler(function (eventName, payload) {
+    showAlert(eventName, JSON.stringify(payload))
+  });
 }
 ```
 
@@ -303,21 +301,6 @@ async resume() {
 	}
 }
 ```
-
-### 3. Set Event Handler
-
-In order to react to an event, triggered from the InApp message, you can register for it using the setEventHandler method.
-
-```javascript
-async setEventHandler() {
-	try {
-		let eventData = await EmarsysWrapper.setEventHandler();
-	} catch (e) {
-		console.log(e);
-	}
-}
-```
-
 
 ## Predict
 
