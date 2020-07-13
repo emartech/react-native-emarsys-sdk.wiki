@@ -189,8 +189,6 @@ In order to react to an event triggered by push notification or in-app message, 
   RNEmarsysEventHandler *rnEMSEventHandler = [RNEmarsysEventHandler allocWithZone: nil];
   Emarsys.inApp.eventHandler = rnEMSEventHandler;
   Emarsys.notificationCenterDelegate.eventHandler = rnEMSEventHandler;
-  Emarsys.push.silentMessageEventHandler = rnEMSEventHandler;
-  Emarsys.geofence.eventHandler = rnEMSEventHandler;
   UNUserNotificationCenter.currentNotificationCenter.delegate = Emarsys.notificationCenterDelegate;
 
   return YES;
@@ -207,8 +205,6 @@ public void onCreate() {
   RNEmarsysEventHandler eventHandler = RNEmarsysEventHandler.getInstance();
   Emarsys.getInApp().setEventHandler(eventHandler);
   Emarsys.getPush().setNotificationEventHandler(eventHandler);
-  Emarsys.getPush().setSilentMessageEventHandler(eventHandler);
-  Emarsys.getGeofence().setEventHandler(eventHandler);
 }
 ```
 
