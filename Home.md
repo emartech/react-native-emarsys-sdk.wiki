@@ -220,6 +220,39 @@ constructor() {
 }
 ```
 
+### 5. Rich Push Notifications
+
+## iOS
+
+Push notification could show media content and action buttons besides the title and body. Push notifications with these types of contents are called Rich Notifications.
+
+1. Add a new Notification Service Extension target to your project.
+
+2. Add the EmarsysNotificationService to this target in the Podfile.
+```
+target "Emarsys Sample" do
+  pod 'EmarsysSDK'
+end
+
+target "EMSNotificationService" do
+  pod 'EmarsysNotificationService'
+end
+```
+
+3. Install pods with the pod install command in the workspace directory via terminal.
+
+4. Open the `NotificationService.h` in the target, then:
+Import the <EmarsysNotificationService/EMSNotificationService.h>.
+Extend the class EMSNotificationService instead of UNNotificationServiceExtension.
+
+```objective-c
+#import <EmarsysNotificationService/EMSNotificationService.h>
+
+@interface NotificationService : EMSNotificationService
+
+@end
+```
+
 ## Push
 
 ### 1. Set Push Token
