@@ -257,16 +257,16 @@ Extend the class EMSNotificationService instead of UNNotificationServiceExtensio
 
 ### 1. Set Push Token
 
+## Android
 The Emarsys SDK automatically handles setPushToken for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of MessagingService, please use the setPushToken() method, to set the pushToken.
 
-```javascript
-async setPushToken() {
-	let pushToken = "custom-push-token";
-	try {
-		let result = await EmarsysWrapper.setPushToken( pushToken );
-	} catch (e) {
-		console.log(e);
-	}
+## iOS
+The pushToken has to be set natively when it arrives in `didRegisterForRemoteNotificationsWithDeviceToken` in the `AppDelegate`:
+```objective-c
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+    [Emarsys.push setPushToken:deviceToken
+               completionBlock:^(NSError *error) {
+               }];
 }
 ```
 
