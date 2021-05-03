@@ -13,7 +13,8 @@
 - [Push](#push "Push")
 	- [1. Set Push Token](#1-set-push-token "Set Push Token")
 	- [2. Clear Push Token](#2-clear-push-token "Clear Push Token")
-	- [3. Track Message Open](#3-track-message-open "Track Message Open")
+	- [3. Get Push Token](#2-get-push-token "Get Push Token")
+	- [4. Track Message Open](#3-track-message-open "Track Message Open")
 
 - [InApp](#inapp "InApp")
 	- [1. Pause](#1-pause "Pause")
@@ -44,9 +45,9 @@
 	- [3. Get ApplicationCode](#3-get-applicationcode "Get ApplicationCode")
 	- [4. Get MerchantId](#4-get-merchantid "Get MerchantId")
 	- [5. Get ContactFieldId](#5-get-contactfieldid "Get ContactFieldId")
-        - [6. Get HardwareId](#6-get-hardwareid "Get HardwareId")
-        - [7. Get Language Code](#7-get-languagecode "Get LanguageCode")
-        - [8. Get SdkVersion](#8-get-sdkversion "Get SdkVersion")
+	- [6. Get HardwareId](#6-get-hardwareid "Get HardwareId")
+	- [7. Get Language Code](#7-get-languagecode "Get LanguageCode")
+	- [8. Get SdkVersion](#8-get-sdkversion "Get SdkVersion")
 
 ## Usage
 ```javascript
@@ -302,7 +303,7 @@ async pushToken() {
 }
 ```
 
-### 3. Track Message Open
+### 4. Track Message Open
 
 The Emarsys SDK automatically handles whether the push messages have been opened, however, if you want to track it manually the trackMessageOpen method should be used, where the messageId parameter is required.
 
