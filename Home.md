@@ -1,3 +1,4 @@
+
 #### Contents
 
 - [Usage](#usage "Usage")
@@ -82,7 +83,7 @@ For the SDK initialization to work, an Emarsys SDK version corresponding to the 
 
 ```groovy
 dependencies {
-	implementation "com.emarsys:emarsys-sdk:2.5.4"
+	implementation "com.emarsys:emarsys-sdk:2.14.0"
 }
 ```
 
@@ -278,6 +279,20 @@ If you want to remove pushToken for the Contact, please use clearPushToken() met
 async clearPushToken() {
 	try {
 		let result = await EmarsysWrapper.clearPushToken();
+	} catch (e) {
+		console.log(e);
+	}
+}
+```
+
+### 3. Get Push Token
+
+If you want to get the pushToken for the Contact, please use pushToken() method.
+
+```javascript
+async pushToken() {
+	try {
+		let pushToken = await EmarsysWrapper.pushToken();
 	} catch (e) {
 		console.log(e);
 	}
@@ -866,3 +881,44 @@ async getContactFieldId() {
 }
 ```
 
+### 6. Get HardwareId
+
+Provides what is the actual hardwareId set in the SDK.
+
+```javascript
+async getHardwareId() {
+	try {
+		let hardwareId = await EmarsysWrapper.getHardwareId();
+	} catch (e) {
+		console.log(e);
+	}
+}
+```
+
+### 7. Get LanguageCode
+
+Provides what is the actual languageCode set in the SDK.
+
+```javascript
+async getLanguageCode() {
+	try {
+		let languageCode = await EmarsysWrapper.getLanguageCode();
+	} catch (e) {
+		console.log(e);
+	}
+}
+```
+
+### 8. Get SdkVersion
+
+Provides what is the actual sdkVersion in the SDK.
+
+```javascript
+async getSdkVersion() {
+	try {
+		let sdkVersion = await EmarsysWrapper.getSdkVersion();
+	} catch (e) {
+		console.log(e);
+	}
+}
+```
