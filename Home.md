@@ -44,6 +44,9 @@
 	- [3. Get ApplicationCode](#3-get-applicationcode "Get ApplicationCode")
 	- [4. Get MerchantId](#4-get-merchantid "Get MerchantId")
 	- [5. Get ContactFieldId](#5-get-contactfieldid "Get ContactFieldId")
+        - [6. Get HardwareId](#6-get-hardwareid "Get HardwareId")
+        - [7. Get Language Code](#7-get-languagecode "Get LanguageCode")
+        - [8. Get SdkVersion](#8-get-sdkversion "Get SdkVersion")
 
 ## Usage
 ```javascript
