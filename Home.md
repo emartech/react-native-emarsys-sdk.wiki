@@ -13,8 +13,8 @@
 - [Push](#push "Push")
 	- [1. Set Push Token](#1-set-push-token "Set Push Token")
 	- [2. Clear Push Token](#2-clear-push-token "Clear Push Token")
-	- [3. Get Push Token](#3-get-push-token "Get Push Token")
-	- [4. Track Message Open](#4-track-message-open "Track Message Open")
+	- [3. Get Push Token](#2-get-push-token "Get Push Token")
+	- [4. Track Message Open](#3-track-message-open "Track Message Open")
 
 - [InApp](#inapp "InApp")
 	- [1. Pause](#1-pause "Pause")
@@ -923,6 +923,54 @@ async getSdkVersion() {
 		let sdkVersion = await EmarsysWrapper.getSdkVersion();
 	} catch (e) {
 		console.log(e);
+	}
+}
+```
+
+## Inbox
+
+### fetchMessages
+
+In order to receive the messageInbox content, you can use the `fetchMessages` method.
+
+```javascript
+async  fetchMessages() {
+	try {
+		let  inboxData = await  Emarsys.inbox.fetchMessages()
+	} catch (e) {
+		console.log(e);
+	}
+}
+```
+
+### addTag
+
+To label a message with a tag, you can use `addTag` method. (for example: "READ", "SEEN" etc)
+
+```javascript
+async  addTag() {
+	let  tag = "seen"
+	let  messageId = "12345"
+	try {
+		let  result = await  Emarsys.inbox.addTag(tag, messageId)
+	} catch (e) {
+		console.log(e)
+	}
+}
+```
+
+### removeTag
+
+To remove a label from a message, you can use `removeTag` method.
+
+```javascript
+async  removeTag() {
+	let  tag = "seen"
+	let  messageId = "12345"
+	try {
+		let  result = await  Emarsys.inbox.removeTag(tag, messageId)
+	} catch (e) {
+		console.log(e)
 	}
 }
 ```
