@@ -13,8 +13,8 @@
 - [Push](#push "Push")
 	- [1. Set Push Token](#1-set-push-token "Set Push Token")
 	- [2. Clear Push Token](#2-clear-push-token "Clear Push Token")
-	- [3. Get Push Token](#2-get-push-token "Get Push Token")
-	- [4. Track Message Open](#3-track-message-open "Track Message Open")
+	- [3. Get Push Token](#3-get-push-token "Get Push Token")
+	- [4. Track Message Open](#4-track-message-open "Track Message Open")
 
 - [InApp](#inapp "InApp")
 	- [1. Pause](#1-pause "Pause")
@@ -52,7 +52,7 @@
 - [Inbox](#inbox "Inbox")
 	- [1. fetchMessages](#1-fetchMessages "fetchMessages")
 	- [2. addTag](#2-addTag "addTag")
-	- [3. removeTag](#2-removeTag "removeTag")
+	- [3. removeTag](#3-removeTag "removeTag")
 
 ## Usage
 ```javascript
