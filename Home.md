@@ -49,6 +49,11 @@
 	- [7. Get Language Code](#7-get-languagecode "Get LanguageCode")
 	- [8. Get SdkVersion](#8-get-sdkversion "Get SdkVersion")
 
+- [Inbox](#inbox "Inbox")
+	- [1. fetchMessages](#1-fetchMessages "fetchMessages")
+	- [2. addTag](#2-addTag "addTag")
+	- [3. removeTag](#2-removeTag "removeTag")
+
 ## Usage
 ```javascript
 import EmarsysWrapper from "react-native-emarsys-wrapper";
@@ -929,7 +934,7 @@ async getSdkVersion() {
 
 ## Inbox
 
-### fetchMessages
+### 1. fetchMessages
 
 In order to receive the messageInbox content, you can use the `fetchMessages` method.
 
@@ -943,7 +948,7 @@ async  fetchMessages() {
 }
 ```
 
-### addTag
+### 2. addTag
 
 To label a message with a tag, you can use `addTag` method. (for example: "READ", "SEEN" etc)
 
@@ -959,7 +964,7 @@ async  addTag() {
 }
 ```
 
-### removeTag
+### 3. removeTag
 
 To remove a label from a message, you can use `removeTag` method.
 
