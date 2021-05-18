@@ -287,7 +287,7 @@ If you want to remove pushToken for the Contact, please use clearPushToken() met
 ```javascript
 async clearPushToken() {
 	try {
-		let result = await EmarsysWrapper.clearPushToken();
+		let result = await EmarsysWrapper.push.clearPushToken();
 	} catch (e) {
 		console.log(e);
 	}
@@ -301,7 +301,7 @@ If you want to get the pushToken for the Contact, please use pushToken() method.
 ```javascript
 async pushToken() {
 	try {
-		let pushToken = await EmarsysWrapper.pushToken();
+		let pushToken = await EmarsysWrapper.push.pushToken();
 	} catch (e) {
 		console.log(e);
 	}
@@ -334,7 +334,7 @@ When a critical activity starts and should not be interrupted by InApp, use paus
 ```javascript
 async pause() {
 	try {
-		let result = await EmarsysWrapper.pause();
+		let result = await EmarsysWrapper.inApp.pause();
 	} catch (e) {
 		console.log(e);
 	}
@@ -348,7 +348,7 @@ In order to show inApp messages after being paused, use the resume method.
 ```javascript
 async resume() {
 	try {
-		let result = await EmarsysWrapper.resume();
+		let result = await EmarsysWrapper.inApp.resume();
 	} catch (e) {
 		console.log(e);
 	}
@@ -380,7 +380,7 @@ async trackCart() {
 	}];
 
 	try {
-		let result = await EmarsysWrapper.trackCart(cartItems);
+		let result = await EmarsysWrapper.predict.trackCart(cartItems);
 	} catch (e) {
 		console.log(e);
 	}
@@ -394,7 +394,7 @@ async trackEmptyCart() {
 	let emptyCartItems = [];
 
 	try {
-		let result = await EmarsysWrapper.trackCart(emptyCartItems)
+		let result = await EmarsysWrapper.predict.trackCart(emptyCartItems)
 	} catch (e) {
 		console.log(e);
 	}
@@ -419,7 +419,7 @@ async trackPurchase() {
 	}];
 
 	try {
-		let result = await EmarsysWrapper.trackPurchase(orderId, cartItems);
+		let result = await EmarsysWrapper.predict.trackPurchase(orderId, cartItems);
 	} catch (e) {
 		console.log(e);
 	}
@@ -434,7 +434,7 @@ async trackEmptyPurchase() {
 	let emptyCartItems = [];
 
 	try {
-		let result = await EmarsysWrapper.trackPurchase(emptyOrderId, emptyCartItems);
+		let result = await EmarsysWrapper.predict.trackPurchase(emptyOrderId, emptyCartItems);
 	} catch (e) {
 		console.log(e);
 	}
@@ -450,7 +450,7 @@ If an item was viewed, use the trackItemView method with an itemId as required p
 		let itemId = "TrackItemId";
 
 		try {
-			let result = await EmarsysWrapper.trackItemView(itemId);
+			let result = await EmarsysWrapper.predict.trackItemView(itemId);
 		} catch (e) {
 			console.log(e);
 		}
@@ -466,7 +466,7 @@ async trackCategoryView() {
 	let categoryPath = "Bikes > Road Bikes";
 
 	try {
-		let result = await EmarsysWrapper.trackCategoryView(categoryPath);
+		let result = await EmarsysWrapper.predict.trackCategoryView(categoryPath);
 	} catch (e) {
 		console.log(e);
 	}
@@ -482,7 +482,7 @@ async trackSearchTerm() {
 	let searchTerm = "searchTerm";
 
 	try {
-		let result = await EmarsysWrapper.trackSearchTerm(searchTerm);
+		let result = await EmarsysWrapper.predict.trackSearchTerm(searchTerm);
 	} catch (e) {
 		console.log(e);
 	}
@@ -502,7 +502,7 @@ async trackTag() {
 	}
 
 	try {
-		let result = await EmarsysWrapper.trackTag(tagName, tagAttributes);
+		let result = await EmarsysWrapper.predict.trackTag(tagName, tagAttributes);
 	} catch (e) {
 		console.log(e);
 	}
@@ -556,7 +556,7 @@ async recommendProducts() {
 	let logic = "CATEGORY";
 
 	try {
-		let result = await EmarsysWrapper.recommendProducts(logic);
+		let result = await EmarsysWrapper.predict.recommendProducts(logic);
 	} catch (e) {
 		console.log(e);
 	}
@@ -569,7 +569,7 @@ async recommendProductsQuery() {
 	let query = "Shoes>Pump";
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsQuery(logic, query);
+		let result = await EmarsysWrapper.predict.recommendProductsQuery(logic, query);
 	} catch (e) {
 		console.log(e);
 	}
@@ -590,7 +590,7 @@ async recommendProductsCartItems() {
 	}];
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsCartItems(logic, cartItems);
+		let result = await EmarsysWrapper.predict.recommendProductsCartItems(logic, cartItems);
 	} catch (e) {
 		console.log(e);
 	}
@@ -603,7 +603,7 @@ async recommendProductsLimit() {
 	let limit = 1;
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsLimit(logic, limit);
+		let result = await EmarsysWrapper.predict.recommendProductsLimit(logic, limit);
 	} catch (e) {
 		console.log(e);
 	}
@@ -617,7 +617,7 @@ async recommendProductsQueryLimit() {
 	let limit = 2;
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsQueryLimit(logic, query, limit);
+		let result = await EmarsysWrapper.predict.recommendProductsQueryLimit(logic, query, limit);
 	} catch (e) {
 		console.log(e);
 	}
@@ -639,7 +639,7 @@ async recommendProductsCartItemsLimit() {
 	let limit = 4;
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsCartItemsLimit(logic, cartItems, limit);
+		let result = await EmarsysWrapper.predict.recommendProductsCartItemsLimit(logic, cartItems, limit);
 	} catch (e) {
 		console.log(e);
 	}
@@ -657,7 +657,7 @@ async recommendProductsFilters() {
 	};
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsFilters(logic, filters);
+		let result = await EmarsysWrapper.predict.recommendProductsFilters(logic, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -676,7 +676,7 @@ async recommendProductsQueryFilters() {
 	};
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsQueryFilters(logic, query, filters);
+		let result = await EmarsysWrapper.predict.recommendProductsQueryFilters(logic, query, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -698,7 +698,7 @@ async recommendProductsCartItemsFilters() {
 	let filters = {};
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsCartItemsFilters(logic, cartItems, filters);
+		let result = await EmarsysWrapper.predict.recommendProductsCartItemsFilters(logic, cartItems, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -712,7 +712,7 @@ async recommendProductsLimitFilters() {
 	let filters = {};
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsLimitFilters(logic, limit, filters);
+		let result = await EmarsysWrapper.predict.recommendProductsLimitFilters(logic, limit, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -727,7 +727,7 @@ async recommendProductsQueryLimitFilters() {
 	let filters = {};
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsQueryLimitFilters(logic, query, limit, filters);
+		let result = await EmarsysWrapper.predict.recommendProductsQueryLimitFilters(logic, query, limit, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -753,7 +753,7 @@ async recommendProductsCartItemsLimitFilters() {
 	let filters = {};
 
 	try {
-		let result = await EmarsysWrapper.recommendProductsCartItemsLimitFilters(logic, cartItems, limit, filters);
+		let result = await EmarsysWrapper.predict.recommendProductsCartItemsLimitFilters(logic, cartItems, limit, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -793,7 +793,7 @@ async trackRecommendationClick() {
 	};
 
 	try {
-		let result = await EmarsysWrapper.trackRecommendationClick(product);
+		let result = await EmarsysWrapper.predict.trackRecommendationClick(product);
 	} catch (e) {
 		console.log(e);
 	}
