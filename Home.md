@@ -317,7 +317,7 @@ async trackMessageOpen() {
 	let messageId = "push-message-ID";
 
 	try {
-		let result = await EmarsysWrapper.trackMessageOpen( messageId );
+		let result = await EmarsysWrapper.push.trackMessageOpen( messageId );
 	} catch (e) {
 		console.log(e);
 	}
@@ -941,7 +941,7 @@ In order to receive the messageInbox content, you can use the `fetchMessages` me
 ```javascript
 async  fetchMessages() {
 	try {
-		let  inboxData = await  Emarsys.inbox.fetchMessages()
+		let  inboxData = await  EmarsysWrapper.inbox.fetchMessages()
 	} catch (e) {
 		console.log(e);
 	}
@@ -957,7 +957,7 @@ async  addTag() {
 	let  tag = "seen"
 	let  messageId = "12345"
 	try {
-		let  result = await  Emarsys.inbox.addTag(tag, messageId)
+		let  result = await  EmarsysWrapper.inbox.addTag(tag, messageId)
 	} catch (e) {
 		console.log(e)
 	}
@@ -973,7 +973,7 @@ async  removeTag() {
 	let  tag = "seen"
 	let  messageId = "12345"
 	try {
-		let  result = await  Emarsys.inbox.removeTag(tag, messageId)
+		let  result = await  EmarsysWrapper.inbox.removeTag(tag, messageId)
 	} catch (e) {
 		console.log(e)
 	}
