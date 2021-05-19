@@ -8,6 +8,7 @@
 	- [3. Clear Contact](#3-clear-contact "Clear Contact")
 	- [4. Track Custom Event](#4-track-custom-event "Track Custom Event")
 	- [5. Event Handler](#5-event-handler "Event Handler")
+        - [6. Rich Push Notifications](#6-rich-push-notifications "Rich Push Notifications")
         
 
 - [Push](#push "Push")
@@ -230,7 +231,7 @@ constructor() {
 }
 ```
 
-### 5. Rich Push Notifications
+### 6. Rich Push Notifications
 
 ## iOS
 
