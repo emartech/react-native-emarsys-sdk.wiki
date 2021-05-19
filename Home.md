@@ -56,7 +56,7 @@
 
 ## Usage
 ```javascript
-import EmarsysWrapper from "react-native-emarsys-wrapper";
+import Emarsys from "react-native-emarsys-wrapper";
 ```
 
 
@@ -142,7 +142,7 @@ After application setup is finished, you can use setContact method to identify t
 async setContact() {
 	let contactFieldValue = "user@email.com";
 	try {
-		let result = await EmarsysWrapper.setContact(contactFieldValue);
+		let result = await Emarsys.setContact(contactFieldValue);
 	} catch (e) {
 		console.log(e);
 	}
@@ -160,7 +160,7 @@ When the user signs out, we should use the clearContact method. The method is go
 ```javascript
 async clearContact() {
 	try {
-		let result = await EmarsysWrapper.clearContact();
+		let result = await Emarsys.clearContact();
 	} catch (e) {
 		console.log(e);
 	}
@@ -179,7 +179,7 @@ async trackCustomEvent() {
 		"customEvent-key2": "customEvent-value2",
 	}
 	try {
-		let result = await EmarsysWrapper.trackCustomEvent(eventName, eventAttributes);
+		let result = await Emarsys.trackCustomEvent(eventName, eventAttributes);
 	} catch (e) {
 		console.log(e);
 	}
@@ -287,7 +287,7 @@ If you want to remove pushToken for the Contact, please use clearPushToken() met
 ```javascript
 async clearPushToken() {
 	try {
-		let result = await EmarsysWrapper.push.clearPushToken();
+		let result = await Emarsys.push.clearPushToken();
 	} catch (e) {
 		console.log(e);
 	}
@@ -301,7 +301,7 @@ If you want to get the pushToken for the Contact, please use pushToken() method.
 ```javascript
 async pushToken() {
 	try {
-		let pushToken = await EmarsysWrapper.push.pushToken();
+		let pushToken = await Emarsys.push.pushToken();
 	} catch (e) {
 		console.log(e);
 	}
@@ -317,7 +317,7 @@ async trackMessageOpen() {
 	let messageId = "push-message-ID";
 
 	try {
-		let result = await EmarsysWrapper.push.trackMessageOpen( messageId );
+		let result = await Emarsys.push.trackMessageOpen( messageId );
 	} catch (e) {
 		console.log(e);
 	}
@@ -334,7 +334,7 @@ When a critical activity starts and should not be interrupted by InApp, use paus
 ```javascript
 async pause() {
 	try {
-		let result = await EmarsysWrapper.inApp.pause();
+		let result = await Emarsys.inApp.pause();
 	} catch (e) {
 		console.log(e);
 	}
@@ -348,7 +348,7 @@ In order to show inApp messages after being paused, use the resume method.
 ```javascript
 async resume() {
 	try {
-		let result = await EmarsysWrapper.inApp.resume();
+		let result = await Emarsys.inApp.resume();
 	} catch (e) {
 		console.log(e);
 	}
@@ -380,7 +380,7 @@ async trackCart() {
 	}];
 
 	try {
-		let result = await EmarsysWrapper.predict.trackCart(cartItems);
+		let result = await Emarsys.predict.trackCart(cartItems);
 	} catch (e) {
 		console.log(e);
 	}
@@ -394,7 +394,7 @@ async trackEmptyCart() {
 	let emptyCartItems = [];
 
 	try {
-		let result = await EmarsysWrapper.predict.trackCart(emptyCartItems)
+		let result = await Emarsys.predict.trackCart(emptyCartItems)
 	} catch (e) {
 		console.log(e);
 	}
@@ -419,7 +419,7 @@ async trackPurchase() {
 	}];
 
 	try {
-		let result = await EmarsysWrapper.predict.trackPurchase(orderId, cartItems);
+		let result = await Emarsys.predict.trackPurchase(orderId, cartItems);
 	} catch (e) {
 		console.log(e);
 	}
@@ -434,7 +434,7 @@ async trackEmptyPurchase() {
 	let emptyCartItems = [];
 
 	try {
-		let result = await EmarsysWrapper.predict.trackPurchase(emptyOrderId, emptyCartItems);
+		let result = await Emarsys.predict.trackPurchase(emptyOrderId, emptyCartItems);
 	} catch (e) {
 		console.log(e);
 	}
@@ -446,15 +446,15 @@ async trackEmptyPurchase() {
 If an item was viewed, use the trackItemView method with an itemId as required parameter.
 
 ```javascript
-	async trackItemView() {
-		let itemId = "TrackItemId";
+async trackItemView() {
+	let itemId = "TrackItemId";
 
-		try {
-			let result = await EmarsysWrapper.predict.trackItemView(itemId);
-		} catch (e) {
-			console.log(e);
-		}
+	try {
+		let result = await Emarsys.predict.trackItemView(itemId);
+	} catch (e) {
+		console.log(e);
 	}
+}
 ```
 
 ### 5. Track Category View
@@ -466,7 +466,7 @@ async trackCategoryView() {
 	let categoryPath = "Bikes > Road Bikes";
 
 	try {
-		let result = await EmarsysWrapper.predict.trackCategoryView(categoryPath);
+		let result = await Emarsys.predict.trackCategoryView(categoryPath);
 	} catch (e) {
 		console.log(e);
 	}
@@ -482,7 +482,7 @@ async trackSearchTerm() {
 	let searchTerm = "searchTerm";
 
 	try {
-		let result = await EmarsysWrapper.predict.trackSearchTerm(searchTerm);
+		let result = await Emarsys.predict.trackSearchTerm(searchTerm);
 	} catch (e) {
 		console.log(e);
 	}
@@ -502,7 +502,7 @@ async trackTag() {
 	}
 
 	try {
-		let result = await EmarsysWrapper.predict.trackTag(tagName, tagAttributes);
+		let result = await Emarsys.predict.trackTag(tagName, tagAttributes);
 	} catch (e) {
 		console.log(e);
 	}
@@ -556,7 +556,7 @@ async recommendProducts() {
 	let logic = "CATEGORY";
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProducts(logic);
+		let result = await Emarsys.predict.recommendProducts(logic);
 	} catch (e) {
 		console.log(e);
 	}
@@ -569,7 +569,7 @@ async recommendProductsQuery() {
 	let query = "Shoes>Pump";
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsQuery(logic, query);
+		let result = await Emarsys.predict.recommendProductsQuery(logic, query);
 	} catch (e) {
 		console.log(e);
 	}
@@ -590,7 +590,7 @@ async recommendProductsCartItems() {
 	}];
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsCartItems(logic, cartItems);
+		let result = await Emarsys.predict.recommendProductsCartItems(logic, cartItems);
 	} catch (e) {
 		console.log(e);
 	}
@@ -603,7 +603,7 @@ async recommendProductsLimit() {
 	let limit = 1;
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsLimit(logic, limit);
+		let result = await Emarsys.predict.recommendProductsLimit(logic, limit);
 	} catch (e) {
 		console.log(e);
 	}
@@ -617,7 +617,7 @@ async recommendProductsQueryLimit() {
 	let limit = 2;
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsQueryLimit(logic, query, limit);
+		let result = await Emarsys.predict.recommendProductsQueryLimit(logic, query, limit);
 	} catch (e) {
 		console.log(e);
 	}
@@ -639,7 +639,7 @@ async recommendProductsCartItemsLimit() {
 	let limit = 4;
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsCartItemsLimit(logic, cartItems, limit);
+		let result = await Emarsys.predict.recommendProductsCartItemsLimit(logic, cartItems, limit);
 	} catch (e) {
 		console.log(e);
 	}
@@ -657,7 +657,7 @@ async recommendProductsFilters() {
 	};
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsFilters(logic, filters);
+		let result = await Emarsys.predict.recommendProductsFilters(logic, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -676,7 +676,7 @@ async recommendProductsQueryFilters() {
 	};
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsQueryFilters(logic, query, filters);
+		let result = await Emarsys.predict.recommendProductsQueryFilters(logic, query, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -698,7 +698,7 @@ async recommendProductsCartItemsFilters() {
 	let filters = {};
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsCartItemsFilters(logic, cartItems, filters);
+		let result = await Emarsys.predict.recommendProductsCartItemsFilters(logic, cartItems, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -712,7 +712,7 @@ async recommendProductsLimitFilters() {
 	let filters = {};
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsLimitFilters(logic, limit, filters);
+		let result = await Emarsys.predict.recommendProductsLimitFilters(logic, limit, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -727,7 +727,7 @@ async recommendProductsQueryLimitFilters() {
 	let filters = {};
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsQueryLimitFilters(logic, query, limit, filters);
+		let result = await Emarsys.predict.recommendProductsQueryLimitFilters(logic, query, limit, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -753,7 +753,7 @@ async recommendProductsCartItemsLimitFilters() {
 	let filters = {};
 
 	try {
-		let result = await EmarsysWrapper.predict.recommendProductsCartItemsLimitFilters(logic, cartItems, limit, filters);
+		let result = await Emarsys.predict.recommendProductsCartItemsLimitFilters(logic, cartItems, limit, filters);
 	} catch (e) {
 		console.log(e);
 	}
@@ -793,7 +793,7 @@ async trackRecommendationClick() {
 	};
 
 	try {
-		let result = await EmarsysWrapper.predict.trackRecommendationClick(product);
+		let result = await Emarsys.predict.trackRecommendationClick(product);
 	} catch (e) {
 		console.log(e);
 	}
@@ -809,7 +809,7 @@ In order to track email link clicks that open the application directly with the 
 ```javascript
 async trackDeepLink(url) {
 	try {
-		let result = await EmarsysWrapper.trackDeepLink(url);
+		let result = await Emarsys.trackDeepLink(url);
 	} catch (e) {
 		console.log(e);
 	}
@@ -828,7 +828,7 @@ async changeApplicationCode() {
 	let applicationCodeChange = "applicationCode";
 
 	try {
-		let result = await EmarsysWrapper.changeApplicationCode(applicationCodeChange);
+		let result = await Emarsys.changeApplicationCode(applicationCodeChange);
 	} catch (e) {
 		console.log(e);
 	}
@@ -841,7 +841,7 @@ async changeMerchantId() {
 	let predictMerchantIdChange = "merchantId";
 
 	try {
-		let result = await EmarsysWrapper.changeMerchantId(predictMerchantIdChange);
+		let result = await Emarsys.changeMerchantId(predictMerchantIdChange);
 	} catch (e) {
 		console.log(e);
 	}
@@ -855,7 +855,7 @@ Provides what is the actual applicationCode set in the SDK.
 ```javascript
 async getApplicationCode() {
 	try {
-		let applicationCode = await EmarsysWrapper.getApplicationCode();
+		let applicationCode = await Emarsys.getApplicationCode();
 	} catch (e) {
 		console.log(e);
 	}
@@ -869,7 +869,7 @@ Provides what is the actual merchantId set in the SDK.
 ```javascript
 async getMerchantId() {
 	try {
-		let merchantId = await EmarsysWrapper.getMerchantId();
+		let merchantId = await Emarsys.getMerchantId();
 	} catch (e) {
 		console.log(e);
 	}
@@ -883,7 +883,7 @@ Provides what is the actual contactFieldId set in the SDK.
 ```javascript
 async getContactFieldId() {
 	try {
-		let contactFieldId = await EmarsysWrapper.getContactFieldId();
+		let contactFieldId = await Emarsys.getContactFieldId();
 	} catch (e) {
 		console.log(e);
 	}
@@ -897,7 +897,7 @@ Provides what is the actual hardwareId set in the SDK.
 ```javascript
 async getHardwareId() {
 	try {
-		let hardwareId = await EmarsysWrapper.getHardwareId();
+		let hardwareId = await Emarsys.getHardwareId();
 	} catch (e) {
 		console.log(e);
 	}
@@ -911,7 +911,7 @@ Provides what is the actual languageCode set in the SDK.
 ```javascript
 async getLanguageCode() {
 	try {
-		let languageCode = await EmarsysWrapper.getLanguageCode();
+		let languageCode = await Emarsys.getLanguageCode();
 	} catch (e) {
 		console.log(e);
 	}
@@ -925,7 +925,7 @@ Provides what is the actual sdkVersion in the SDK.
 ```javascript
 async getSdkVersion() {
 	try {
-		let sdkVersion = await EmarsysWrapper.getSdkVersion();
+		let sdkVersion = await Emarsys.getSdkVersion();
 	} catch (e) {
 		console.log(e);
 	}
@@ -941,7 +941,7 @@ In order to receive the messageInbox content, you can use the `fetchMessages` me
 ```javascript
 async  fetchMessages() {
 	try {
-		let  inboxData = await  EmarsysWrapper.inbox.fetchMessages()
+		let  inboxData = await  Emarsys.inbox.fetchMessages()
 	} catch (e) {
 		console.log(e);
 	}
@@ -957,7 +957,7 @@ async  addTag() {
 	let  tag = "seen"
 	let  messageId = "12345"
 	try {
-		let  result = await  EmarsysWrapper.inbox.addTag(tag, messageId)
+		let  result = await  Emarsys.inbox.addTag(tag, messageId)
 	} catch (e) {
 		console.log(e)
 	}
@@ -973,7 +973,7 @@ async  removeTag() {
 	let  tag = "seen"
 	let  messageId = "12345"
 	try {
-		let  result = await  EmarsysWrapper.inbox.removeTag(tag, messageId)
+		let  result = await  Emarsys.inbox.removeTag(tag, messageId)
 	} catch (e) {
 		console.log(e)
 	}
