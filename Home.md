@@ -73,7 +73,6 @@ It should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
 ```objective-c
 EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
   [builder setMobileEngageApplicationCode:@"EMSXX-XXXXX"]; // your application code
-  [builder setContactFieldId:@0000000000]; // contact identifier field ID
   [builder setMerchantId:@"XXXXXXXXXXXXX"];  // predict merchant ID
 }];
 [Emarsys setupWithConfig:config];
@@ -93,7 +92,8 @@ For the SDK initialization to work, an Emarsys SDK version corresponding to the 
 
 ```groovy
 dependencies {
-	implementation "com.emarsys:emarsys-sdk:2.14.0"
+	implementation "com.emarsys:emarsys-sdk:‹latest_released_version_of_emarsys-sdk›"
+        implementation 'com.emarsys:emarsys-firebase:+'
 }
 ```
 
@@ -102,11 +102,11 @@ dependencies {
 When the push token arrives from Firebase, we need to set it using `Emarsys.push.setPushToken()`. The recommended way of using the Android SDK is to enable the SDK to automatically handle `setPushToken` and `trackMessageOpen` calls for you, please register the service in your `android/app/AndroidManifest.xml` file.
 
 ```xml
-<service android:name="com.emarsys.service.EmarsysMessagingService">
-  <intent-filter>
-	<action android:name="com.google.firebase.MESSAGING_EVENT"/>
-  </intent-filter>
-</service>
+        <service android:name="com.emarsys.service.EmarsysFirebaseMessagingService">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
 ```
 
 Additionally, you can set a custom notification icon, by specifying it as a meta-data in your application tag:
@@ -126,7 +126,6 @@ public void onCreate() {
   EmarsysConfig config = new EmarsysConfig.Builder()
 	.application(this)
 	.mobileEngageApplicationCode("EMSAA-00000") // your application code
-	.contactFieldId(0000000000) // contact identifier field ID
 	.predictMerchantId("XXXXXXXXXXXXX") // predict merchant ID
 	.build();
   Emarsys.setup(config);
@@ -137,13 +136,15 @@ public void onCreate() {
 
 ### 2. Set Contact
 
-After application setup is finished, you can use setContact method to identify the user with a contactFieldValue. Without setContact all events will be tracked as anonymous usage. 
+After the application setup is finished, you can use `setContact` method to identify the user with `contactFieldId` and `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage. 
 
 ```javascript
 async setContact() {
-	let contactFieldValue = "user@email.com";
+        let contactFieldId = 100010824;
+	let contactFieldValue = "7c3df9f3";
+
 	try {
-		let result = await Emarsys.setContact(contactFieldValue);
+		let result = await Emarsys.setContact(contactFieldId, contactFieldValue);
 	} catch (e) {
 		console.log(e);
 	}
@@ -152,11 +153,11 @@ async setContact() {
 
 ### 3. Clear Contact
 
-When the user signs out, we should use the clearContact method. The method is going to automatically log in an anonymous user instead of the one leaving.
+When the user signs out, we should use the `clearContact` method. The method is going to automatically log in an anonymous user instead of the one leaving.
 
 > `Note`
 >
-> No need to call clearContact every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
+> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
 
 ```javascript
 async clearContact() {
@@ -170,7 +171,7 @@ async clearContact() {
 
 ### 4. Track Custom Event
 
-If you want to track custom events, the trackCustomEvent method should be used, where the eventName parameter is required, but the eventAttributes are optional.
+If you want to track custom events, the trackCustomEvent method should be used, where the eventName parameter is required, but the `eventAttributes` are optional.
 
 ```javascript
 async trackCustomEvent() {
@@ -197,10 +198,9 @@ In order to react to an event triggered by push notification or in-app message, 
   //...  
   [Emarsys setupWithConfig:config];
   
+  UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
   RNEmarsysEventHandler *rnEMSEventHandler = [RNEmarsysEventHandler allocWithZone: nil];
-  Emarsys.inApp.eventHandler = rnEMSEventHandler;
-  Emarsys.notificationCenterDelegate.eventHandler = rnEMSEventHandler;
-  UNUserNotificationCenter.currentNotificationCenter.delegate = Emarsys.notificationCenterDelegate;
+  [rnEMSEventHandler setEventHandlers];
 
   return YES;
 }
@@ -212,10 +212,9 @@ In order to react to an event triggered by push notification or in-app message, 
 public void onCreate() {
   super.onCreate();
   // ...
-  // Has to come after SoLoader.init
+  // Has to come after SoLoader.init and after Emarsys set up
   RNEmarsysEventHandler eventHandler = RNEmarsysEventHandler.getInstance();
-  Emarsys.getInApp().setEventHandler(eventHandler);
-  Emarsys.getPush().setNotificationEventHandler(eventHandler);
+  eventHandler.setEventHandlers();
 }
 ```
 
@@ -309,23 +308,6 @@ async pushToken() {
 }
 ```
 
-### 4. Track Message Open
-
-The Emarsys SDK automatically handles whether the push messages have been opened, however, if you want to track it manually the trackMessageOpen method should be used, where the messageId parameter is required.
-
-```javascript
-async trackMessageOpen() {
-	let messageId = "push-message-ID";
-
-	try {
-		let result = await Emarsys.push.trackMessageOpen( messageId );
-	} catch (e) {
-		console.log(e);
-	}
-}
-```
-
-
 ## InApp
 
 ### 1. Pause
@@ -344,7 +326,7 @@ async pause() {
 
 ### 2. Resume
 
-In order to show inApp messages after being paused, use the resume method.
+In order to show in-app messages after being paused, use the resume method.
 
 ```javascript
 async resume() {
@@ -826,10 +808,10 @@ Emarsys SDK now provides a solution for applicationCode and merchantId change in
 
 ```javascript
 async changeApplicationCode() {
-	let applicationCodeChange = "applicationCode";
+	let applicationCode = "applicationCode";
 
 	try {
-		let result = await Emarsys.changeApplicationCode(applicationCodeChange);
+		let result = await Emarsys.changeApplicationCode(applicationCode);
 	} catch (e) {
 		console.log(e);
 	}
@@ -839,10 +821,10 @@ async changeApplicationCode() {
 ### 2. Change MerchantId
 ```javascript
 async changeMerchantId() {
-	let predictMerchantIdChange = "merchantId";
+	let merchantId = "merchantId";
 
 	try {
-		let result = await Emarsys.changeMerchantId(predictMerchantIdChange);
+		let result = await Emarsys.changeMerchantId(merchantId);
 	} catch (e) {
 		console.log(e);
 	}
@@ -951,7 +933,7 @@ async  fetchMessages() {
 
 ### 2. addTag
 
-To label a message with a tag, you can use `addTag` method. (for example: "READ", "SEEN" etc)
+To label a message with a tag, you can use `addTag` method. (for example: "OPENED", "SEEN" etc)
 
 ```javascript
 async  addTag() {
