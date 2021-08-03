@@ -4,10 +4,10 @@ We released the current major version of the Emarsys SDK two years ago. In the m
 
 ## Setup
 
-The Builder has been also modified, `mobileEngageApplicationCode` was renamed to `applicationCode` while predictMerchantId is now called `merchantId`. We have also moved the contactFieldId from the setup to the `setContact` call.
+The Builder has been also modified, `mobileEngageApplicationCode` was renamed to `applicationCode` while predictMerchantId is now called `merchantId`. We have also moved the `contactFieldId` from the setup to the `setContact` call.
 
 ### iOS
-```
+```objective-c
 EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
   [builder setMobileEngageApplicationCode:@"EMS25-20071"];
   [builder setMerchantId:@"1DF86BF95CBE8F19"];
@@ -18,12 +18,12 @@ EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
 
 From Emarsys SDK 3.0.0 `MEUserNotificationCenterDelegate` is not available anymore on the public Emarsys API, everything is handled by `Emarsys.push`.
 
-```
+```objective-c
 UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
 ```
 
 ### Android
-```
+```java
 EmarsysConfig config = new EmarsysConfig.Builder()
         .application(this)
         .applicationCode("EMS25-20071")
@@ -39,14 +39,14 @@ Note: This is an additional dependency, which points to a new module for the Ema
 
 Since Firebase is not a mandatory dependency anymore, it’s needed to be added explicitly so please include emarsys-firebase like the example below:
 
-```
+```groovy
 implementation 'com.emarsys:emarsys-firebase:<latest-version>'
 implementation 'com.emarsys:emarsys-sdk:<latest-version>'
 ```
 
 `EmarsysMessagingService` is renamed to `EmarsysFirebaseMessagingService`, `EmarsysMessagingServiceUtils` to `EmarsysFirebaseMessagingServiceUtils`.
 
-```
+```xml
 <service android:name="com.emarsys.service.EmarsysFirebaseMessagingService">
     <intent-filter>
         <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -58,13 +58,13 @@ implementation 'com.emarsys:emarsys-sdk:<latest-version>'
 In order to make it easier to implement native code, we have created a method in the RN wrapper which will set all the event handlers.
 
 ### iOS
-```
+```objective-c
 RNEmarsysEventHandler *rnEMSEventHandler = [RNEmarsysEventHandler allocWithZone: nil];
 [rnEMSEventHandler setEventHandlers];
 ```
 
 ### Android
-```
+```java
 RNEmarsysEventHandler eventHandler = RNEmarsysEventHandler.getInstance();
 eventHandler.setEventHandlers();
 ```
@@ -72,7 +72,7 @@ eventHandler.setEventHandlers();
 We have also created methods that set the handlers individually.
 
 ### iOS
-```
+```objective-c
 [rnEMSEventHandler setPushNotificationEventHandler];
 [rnEMSEventHandler setPushSilentMessageEventHandler];
 [rnEMSEventHandler setInAppEventHandler];
@@ -81,7 +81,7 @@ We have also created methods that set the handlers individually.
 ```
 
 ### Android
-```
+```java
 eventHandler.setPushNotificationEventHandler();
 eventHandler.setPushSilentMessageEventHandler();
 eventHandler.setInAppEventHandler();
@@ -93,7 +93,7 @@ eventHandler.setOnEventActionEventHandler();
 
 With Emarsys SDK 3.0.0 we’ve moved the `contactFieldId` from the config to `setContact` call to give more flexibility into the developer’s hand so the developer can decide what the `contactFieldId` is going to be when the contact needs to be identified and not at the setup where it might be an unknown what type of authentication the user might choose.
 
-```
+```javascript
 let contactFieldId = 100005878
 let contactFieldValue = "7c3df9f3"
 
@@ -108,7 +108,7 @@ try {
 
 We simplified the `changeApplicationCode` by removing the methods with the `contactFieldId`. `contactFieldId` is now part of the `setContact`.
 
-```
+```javascript
 let applicationCode = "EMSF6-F532D"
 
 try {
