@@ -4,7 +4,7 @@ We released the current major version of the Emarsys SDK two years ago. In the m
 
 ## Setup
 
-The Builder has been also modified, mobileEngageApplicationCode was renamed to `applicationCode` while predictMerchantId is now called `merchantId`. We have also moved the contactFieldId from the setup to the `setContact` call.
+The Builder has been also modified, `mobileEngageApplicationCode` was renamed to `applicationCode` while predictMerchantId is now called `merchantId`. We have also moved the contactFieldId from the setup to the `setContact` call.
 
 ### iOS
 ```
@@ -16,7 +16,7 @@ EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
 [Emarsys setupWithConfig:config];
 ```
 
-From Emarsys SDK 3.0.0 MEUserNotificationCenterDelegate is not available anymore on the public Emarsys API, everything is handled by `Emarsys.push`.
+From Emarsys SDK 3.0.0 `MEUserNotificationCenterDelegate` is not available anymore on the public Emarsys API, everything is handled by `Emarsys.push`.
 
 ```
 UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
