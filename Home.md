@@ -123,10 +123,11 @@ public void onCreate() {
   super.onCreate();
   SoLoader.init(this, /* native exopackage */ false);
   EmarsysConfig config = new EmarsysConfig.Builder()
-	.application(this)
-	.mobileEngageApplicationCode("EMSAA-00000") // your application code
-	.predictMerchantId("XXXXXXXXXXXXX") // predict merchant ID
-	.build();
+            .application(this)
+            .applicationCode("EMSAA-00000") // your application code
+            .merchantId("XXXXXXXXXXXXX") // predict merchant ID
+            .enableVerboseConsoleLogging()
+            .build();
   Emarsys.setup(config);
   createNotificationChannels();
 }
