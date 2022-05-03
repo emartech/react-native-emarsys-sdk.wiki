@@ -142,14 +142,14 @@ After the application setup is finished, you can use `setContact` method to iden
 
 ```javascript
 async setContact() {
-        let contactFieldId = 100010824;
-	let contactFieldValue = "7c3df9f3";
+  let contactFieldId = 100010824;
+  let contactFieldValue = "7c3df9f3";
 
-	try {
-		let result = await Emarsys.setContact(contactFieldId, contactFieldValue);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.setContact(contactFieldId, contactFieldValue);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -163,11 +163,11 @@ When the user signs out, we should use the `clearContact` method. The method is 
 
 ```javascript
 async clearContact() {
-	try {
-		let result = await Emarsys.clearContact();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.clearContact();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -177,16 +177,16 @@ If you want to track custom events, the trackCustomEvent method should be used, 
 
 ```javascript
 async trackCustomEvent() {
-	let eventName = "customEventName";
-	let eventAttributes = {
-		"customEvent-key1": "customEvent-value1",
-		"customEvent-key2": "customEvent-value2",
-	}
-	try {
-		let result = await Emarsys.trackCustomEvent(eventName, eventAttributes);
-	} catch (e) {
-		console.log(e);
-	}
+  let eventName = "customEventName";
+  let eventAttributes = {
+    "customEvent-key1": "customEvent-value1",
+    "customEvent-key2": "customEvent-value2",
+  }
+  try {
+    let result = await Emarsys.trackCustomEvent(eventName, eventAttributes);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
