@@ -91,8 +91,8 @@ For the SDK initialization to work, an Emarsys SDK version corresponding to the 
 
 ```groovy
 dependencies {
-	implementation "com.emarsys:emarsys-sdk:‹latest_released_version_of_emarsys-sdk›"
-        implementation 'com.emarsys:emarsys-firebase:+'
+	implementation "com.emarsys:emarsys-sdk:‹emarsys-sdk_version_used_by_wrapper›"
+        implementation "com.emarsys:emarsys-firebase:‹emarsys-sdk_version_used_by_wrapper›"
 }
 ```
 
