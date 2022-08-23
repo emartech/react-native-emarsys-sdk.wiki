@@ -68,7 +68,14 @@ Emarsys setup should be implemented nativity to ensure `setup` method is the fir
 Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
 
 ## iOS
-It should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
+> :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
+```objective-c
+#import <EmarsysSDK/Emarsys.h>
+#import <EmarsysSDK/EMSConfig.h>
+#import <RNEmarsysWrapper/RNEmarsysEventHandler.h>
+```
+
+The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
 ```objective-c
 EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
   [builder setMobileEngageApplicationCode:@"EMSXX-XXXXX"]; // your application code
