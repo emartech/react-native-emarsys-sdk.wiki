@@ -77,11 +77,16 @@ Please, follow the steps on the EmarsysSDK [documentation](https://github.com/em
 
 The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
 ```objective-c
-EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
-  [builder setMobileEngageApplicationCode:@"EMSXX-XXXXX"]; // your application code
-  [builder setMerchantId:@"XXXXXXXXXXXXX"];  // predict merchant ID
-}];
-[Emarsys setupWithConfig:config];
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+  //...  
+  EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
+    [builder setMobileEngageApplicationCode:@"EMSXX-XXXXX"]; // your application code
+    [builder setMerchantId:@"XXXXXXXXXXXXX"];  // your predict merchant ID
+  }];
+  [Emarsys setupWithConfig:config];
+  //...
+  return YES;
+}
 ```
 
 ## Android
@@ -98,8 +103,8 @@ For the SDK initialization to work, an Emarsys SDK version corresponding to the 
 
 ```groovy
 dependencies {
-	implementation "com.emarsys:emarsys-sdk:‹emarsys-sdk_version_used_by_wrapper›"
-        implementation "com.emarsys:emarsys-firebase:‹emarsys-sdk_version_used_by_wrapper›"
+  implementation "com.emarsys:emarsys-sdk:‹emarsys-sdk_version_used_by_wrapper›"
+  implementation "com.emarsys:emarsys-firebase:‹emarsys-sdk_version_used_by_wrapper›"
 }
 ```
 
@@ -108,11 +113,11 @@ dependencies {
 When the push token arrives from Firebase, we need to set it using `Emarsys.push.setPushToken()`. The recommended way of using the Android SDK is to enable the SDK to automatically handle `setPushToken` and `trackMessageOpen` calls for you, please register the service in your `android/app/AndroidManifest.xml` file.
 
 ```xml
-        <service android:name="com.emarsys.service.EmarsysFirebaseMessagingService">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-            </intent-filter>
-        </service>
+<service android:name="com.emarsys.service.EmarsysFirebaseMessagingService">
+  <intent-filter>
+    <action android:name="com.google.firebase.MESSAGING_EVENT" />
+  </intent-filter>
+</service>
 ```
 
 Additionally, you can set a custom notification icon, by specifying it as a meta-data in your application tag:
@@ -130,11 +135,11 @@ public void onCreate() {
   super.onCreate();
   SoLoader.init(this, /* native exopackage */ false);
   EmarsysConfig config = new EmarsysConfig.Builder()
-            .application(this)
-            .applicationCode("EMSAA-00000") // your application code
-            .merchantId("XXXXXXXXXXXXX") // predict merchant ID
-            .enableVerboseConsoleLogging()
-            .build();
+    .application(this)
+    .applicationCode("EMSAA-00000") // your application code
+    .merchantId("XXXXXXXXXXXXX") // your predict merchant ID
+    .enableVerboseConsoleLogging()
+    .build();
   Emarsys.setup(config);
   createNotificationChannels();
 }
@@ -295,11 +300,11 @@ If you want to remove pushToken for the Contact, please use clearPushToken() met
 
 ```javascript
 async clearPushToken() {
-	try {
-		let result = await Emarsys.push.clearPushToken();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.push.clearPushToken();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -309,11 +314,11 @@ If you want to get the pushToken for the Contact, please use pushToken() method.
 
 ```javascript
 async pushToken() {
-	try {
-		let pushToken = await Emarsys.push.pushToken();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let pushToken = await Emarsys.push.pushToken();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -325,11 +330,11 @@ When a critical activity starts and should not be interrupted by InApp, use paus
 
 ```javascript
 async pause() {
-	try {
-		let result = await Emarsys.inApp.pause();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.inApp.pause();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -339,11 +344,11 @@ In order to show in-app messages after being paused, use the resume method.
 
 ```javascript
 async resume() {
-	try {
-		let result = await Emarsys.inApp.resume();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.inApp.resume();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -361,21 +366,21 @@ When you want to track the cart items in the basket, you can call the trackCart 
 
 ```javascript
 async trackCart() {
-	let cartItems = [{
-		itemId: "cartId-1", 
-		price: 1.66, 
-		quantity: 26.4, 
-	}, {
-		itemId: "cartId-2", 
-		price: 2.88, 
-		quantity: 56.5, 
-	}];
+  let cartItems = [{
+    itemId: "cartId-1", 
+    price: 1.66, 
+    quantity: 26.4, 
+  }, {
+    itemId: "cartId-2", 
+    price: 2.88, 
+    quantity: 56.5, 
+  }];
 
-	try {
-		let result = await Emarsys.predict.trackCart(cartItems);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackCart(cartItems);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -383,13 +388,13 @@ When you want to track empty basket.
 
 ```javascript
 async trackEmptyCart() {
-	let emptyCartItems = [];
+  let emptyCartItems = [];
 
-	try {
-		let result = await Emarsys.predict.trackCart(emptyCartItems)
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackCart(emptyCartItems)
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -399,22 +404,22 @@ To report a purchase event, you should call trackPurchase with the items purchas
 
 ```javascript
 async trackPurchase() {
-	let orderId = "TrackPurchase-OrderID";
-	let cartItems = [{
-		itemId: "cartId-1",
-		price: 2.22,
-		quantity: 27.56,
-	}, {
-		itemId: "cartId-2",
-		price: 28.11,
-		quantity: 5.6,
-	}];
+  let orderId = "TrackPurchase-OrderID";
+  let cartItems = [{
+    itemId: "cartId-1",
+    price: 2.22,
+    quantity: 27.56,
+  }, {
+    itemId: "cartId-2",
+    price: 28.11,
+    quantity: 5.6,
+  }];
 
-	try {
-		let result = await Emarsys.predict.trackPurchase(orderId, cartItems);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackPurchase(orderId, cartItems);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -422,14 +427,14 @@ To report a purchase event with empty basket.
 
 ```javascript
 async trackEmptyPurchase() {
-	let emptyOrderId = "TrackPurchase-Empty-OrderID";
-	let emptyCartItems = [];
+  let emptyOrderId = "TrackPurchase-Empty-OrderID";
+  let emptyCartItems = [];
 
-	try {
-		let result = await Emarsys.predict.trackPurchase(emptyOrderId, emptyCartItems);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackPurchase(emptyOrderId, emptyCartItems);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -439,13 +444,13 @@ If an item was viewed, use the trackItemView method with an itemId as required p
 
 ```javascript
 async trackItemView() {
-	let itemId = "TrackItemId";
+  let itemId = "TrackItemId";
 
-	try {
-		let result = await Emarsys.predict.trackItemView(itemId);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackItemView(itemId);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -455,13 +460,13 @@ When the user navigates between the categories, you should call trackCategoryVie
 
 ```javascript
 async trackCategoryView() {
-	let categoryPath = "Bikes > Road Bikes";
+  let categoryPath = "Bikes > Road Bikes";
 
-	try {
-		let result = await Emarsys.predict.trackCategoryView(categoryPath);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackCategoryView(categoryPath);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -471,13 +476,13 @@ To report search terms entered by the contact, use trackSearchTerm method.
 
 ```javascript
 async trackSearchTerm() {
-	let searchTerm = "searchTerm";
+  let searchTerm = "searchTerm";
 
-	try {
-		let result = await Emarsys.predict.trackSearchTerm(searchTerm);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackSearchTerm(searchTerm);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -487,17 +492,17 @@ To track custom tags, use the trackTag method, where, the eventName parameter is
 
 ```javascript
 async trackTag() {
-	let tagName = "tagName";
-	let tagAttributes = {
-		"tag-key1": "tag-value1",
-		"tag-key2": "tag-value2",
-	}
+  let tagName = "tagName";
+  let tagAttributes = {
+    "tag-key1": "tag-value1",
+    "tag-key2": "tag-value2",
+  }
 
-	try {
-		let result = await Emarsys.predict.trackTag(tagName, tagAttributes);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackTag(tagName, tagAttributes);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -545,210 +550,210 @@ You can filter product recommendations with the SDK by building RecommendationFi
 
 ```javascript
 async recommendProducts() {
-	let logic = "CATEGORY";
+  let logic = "CATEGORY";
 
-	try {
-		let result = await Emarsys.predict.recommendProducts(logic);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProducts(logic);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsQuery() {
-	let logic = "POPULAR";
-	let query = "Shoes>Pump";
+  let logic = "POPULAR";
+  let query = "Shoes>Pump";
 
-	try {
-		let result = await Emarsys.predict.recommendProductsQuery(logic, query);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsQuery(logic, query);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsCartItems() {
-	let logic = "CART";
-	let cartItems = [{
-		itemId: "103",
-		price: 9.22,
-		quantity: 2.4,
-	}, {
-		itemId: "108",
-		price: 89.99,
-		quantity: 6.5,
-	}];
+  let logic = "CART";
+  let cartItems = [{
+    itemId: "103",
+    price: 9.22,
+    quantity: 2.4,
+  }, {
+    itemId: "108",
+    price: 89.99,
+    quantity: 6.5,
+  }];
 
-	try {
-		let result = await Emarsys.predict.recommendProductsCartItems(logic, cartItems);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsCartItems(logic, cartItems);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsLimit() {
-	let logic = "RELATED";
-	let limit = 1;
+  let logic = "RELATED";
+  let limit = 1;
 
-	try {
-		let result = await Emarsys.predict.recommendProductsLimit(logic, limit);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsLimit(logic, limit);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsQueryLimit() {
-	let logic = "POPULAR";
-	let query = "Shoes>Pump";
-	let limit = 2;
+  let logic = "POPULAR";
+  let query = "Shoes>Pump";
+  let limit = 2;
 
-	try {
-		let result = await Emarsys.predict.recommendProductsQueryLimit(logic, query, limit);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsQueryLimit(logic, query, limit);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsCartItemsLimit() {
-	let logic = "CART";
-	let cartItems = [{
-		itemId: "103",
-		price: 299,
-		quantity: 26.4,
-	}, {
-		itemId: "108",
-		price: 289.99,
-		quantity: 56.5,
-	}];
-	let limit = 4;
+  let logic = "CART";
+  let cartItems = [{
+    itemId: "103",
+    price: 299,
+    quantity: 26.4,
+  }, {
+    itemId: "108",
+    price: 289.99,
+    quantity: 56.5,
+  }];
+  let limit = 4;
 
-	try {
-		let result = await Emarsys.predict.recommendProductsCartItemsLimit(logic, cartItems, limit);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsCartItemsLimit(logic, cartItems, limit);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsFilters() {
-	let logic = "POPULAR";
-	let filters = {
-		type: "include",
-		field: "category",
-		comparison: "is",
-		expectations: "For Women",
-	};
+  let logic = "POPULAR";
+  let filters = {
+    type: "include",
+    field: "category",
+    comparison: "is",
+    expectations: "For Women",
+  };
 
-	try {
-		let result = await Emarsys.predict.recommendProductsFilters(logic, filters);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsFilters(logic, filters);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsQueryFilters() {
-	let logic = "CATEGORY";
-	let query = "Shoes>Pump";
-	let filters = {
-		type: "include",
-		field: "category",
-		comparison: "IN",
-		expectations: [ "Shoes>Pump", "For Women>Shoes>Golf"],
-	};
+  let logic = "CATEGORY";
+  let query = "Shoes>Pump";
+  let filters = {
+    type: "include",
+    field: "category",
+    comparison: "IN",
+    expectations: [ "Shoes>Pump", "For Women>Shoes>Golf"],
+  };
 
-	try {
-		let result = await Emarsys.predict.recommendProductsQueryFilters(logic, query, filters);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsQueryFilters(logic, query, filters);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsCartItemsFilters() {
-	let logic = "CART";
-	let cartItems = [{
-		itemId: "103",
-		price: 299,
-		quantity: 26.4,
-	}, {
-		itemId: "108",
-		price: 289.99,
-		quantity: 56.5,
-	}];
-	let filters = {};
+  let logic = "CART";
+  let cartItems = [{
+    itemId: "103",
+    price: 299,
+    quantity: 26.4,
+  }, {
+    itemId: "108",
+    price: 289.99,
+    quantity: 56.5,
+  }];
+  let filters = {};
 
-	try {
-		let result = await Emarsys.predict.recommendProductsCartItemsFilters(logic, cartItems, filters);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsCartItemsFilters(logic, cartItems, filters);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsLimitFilters() {
-	let logic = "POPULAR";
-	let limit = 5;
-	let filters = {};
+  let logic = "POPULAR";
+  let limit = 5;
+  let filters = {};
 
-	try {
-		let result = await Emarsys.predict.recommendProductsLimitFilters(logic, limit, filters);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsLimitFilters(logic, limit, filters);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsQueryLimitFilters() {
-	let logic = "CATEGORY";
-	let query = "Shoes>Pump";
-	let limit = 5;
-	let filters = {};
+  let logic = "CATEGORY";
+  let query = "Shoes>Pump";
+  let limit = 5;
+  let filters = {};
 
-	try {
-		let result = await Emarsys.predict.recommendProductsQueryLimitFilters(logic, query, limit, filters);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsQueryLimitFilters(logic, query, limit, filters);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ```javascript
 async recommendProductsCartItemsLimitFilters() {
-	let logic = "CART";
-	let cartItems = [
-		{
-			itemId: "103",
-			price: 299,
-			quantity: 26.4,
-		},
-		{
-			itemId: "108",
-			price: 289.99,
-			quantity: 56.5,
-		},
-	];
-	let limit = 5;
-	let filters = {};
+  let logic = "CART";
+  let cartItems = [
+    {
+      itemId: "103",
+      price: 299,
+      quantity: 26.4,
+    },
+    {
+      itemId: "108",
+      price: 289.99,
+      quantity: 56.5,
+    },
+  ];
+  let limit = 5;
+  let filters = {};
 
-	try {
-		let result = await Emarsys.predict.recommendProductsCartItemsLimitFilters(logic, cartItems, limit, filters);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.recommendProductsCartItemsLimitFilters(logic, cartItems, limit, filters);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -758,37 +763,37 @@ The Emarsys SDK doesn't track automatically recommendationClicks, so you have to
 
 ```javascript
 async trackRecommendationClick() {
-	let product = {
-		productId: "productId",
-		title: "title", 
-		linkUrl: "http://linkUrl.com/test",
-		feature: "feature",
-		cohort: "awesome",
-		imageUrl: "http://productURL.com/imageUrl", 
-		zoomImageUrl: "http://productURL.com/zoomImageUrl",
-		categoryPath: "productCategoryPath",
-		productDescription: "productDescription",
-		album: "productAlbum",
-		actor: "productActor",
-		artist: "productArtist",
-		author: "productAuthor",
-		brand: "productBrand",
-		customFields: {
-			productTestKey1: "productTestValue1",
-			productTestKey2: "productTestValue2",
-			productTestKey3: "productTestValue3",
-		},
-		available: true,
-		price: 45.67, 
-		msrp: 2.45, 
-		year: 2019, 
-	};
+  let product = {
+    productId: "productId",
+    title: "title", 
+    linkUrl: "http://linkUrl.com/test",
+    feature: "feature",
+    cohort: "awesome",
+    imageUrl: "http://productURL.com/imageUrl", 
+    zoomImageUrl: "http://productURL.com/zoomImageUrl",
+    categoryPath: "productCategoryPath",
+    productDescription: "productDescription",
+    album: "productAlbum",
+    actor: "productActor",
+    artist: "productArtist",
+    author: "productAuthor",
+    brand: "productBrand",
+    customFields: {
+      productTestKey1: "productTestValue1",
+      productTestKey2: "productTestValue2",
+      productTestKey3: "productTestValue3",
+    },
+    available: true,
+    price: 45.67, 
+    msrp: 2.45, 
+    year: 2019, 
+  };
 
-	try {
-		let result = await Emarsys.predict.trackRecommendationClick(product);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.predict.trackRecommendationClick(product);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -800,11 +805,11 @@ In order to track email link clicks that open the application directly with the 
 ### 1. Track Deep Link
 ```javascript
 async trackDeepLink(url) {
-	try {
-		let result = await Emarsys.trackDeepLink(url);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.trackDeepLink(url);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -817,26 +822,26 @@ Emarsys SDK now provides a solution for applicationCode and merchantId change in
 
 ```javascript
 async changeApplicationCode() {
-	let applicationCode = "applicationCode";
+  let applicationCode = "applicationCode";
 
-	try {
-		let result = await Emarsys.changeApplicationCode(applicationCode);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.changeApplicationCode(applicationCode);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
 ### 2. Change MerchantId
 ```javascript
 async changeMerchantId() {
-	let merchantId = "merchantId";
+  let merchantId = "merchantId";
 
-	try {
-		let result = await Emarsys.changeMerchantId(merchantId);
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let result = await Emarsys.changeMerchantId(merchantId);
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -846,11 +851,11 @@ Provides what is the actual applicationCode set in the SDK.
 
 ```javascript
 async getApplicationCode() {
-	try {
-		let applicationCode = await Emarsys.getApplicationCode();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let applicationCode = await Emarsys.getApplicationCode();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -860,11 +865,11 @@ Provides what is the actual merchantId set in the SDK.
 
 ```javascript
 async getMerchantId() {
-	try {
-		let merchantId = await Emarsys.getMerchantId();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let merchantId = await Emarsys.getMerchantId();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -874,11 +879,11 @@ Provides what is the actual contactFieldId set in the SDK.
 
 ```javascript
 async getContactFieldId() {
-	try {
-		let contactFieldId = await Emarsys.getContactFieldId();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let contactFieldId = await Emarsys.getContactFieldId();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -888,11 +893,11 @@ Provides what is the actual hardwareId set in the SDK.
 
 ```javascript
 async getHardwareId() {
-	try {
-		let hardwareId = await Emarsys.getHardwareId();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let hardwareId = await Emarsys.getHardwareId();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -902,11 +907,11 @@ Provides what is the actual languageCode set in the SDK.
 
 ```javascript
 async getLanguageCode() {
-	try {
-		let languageCode = await Emarsys.getLanguageCode();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let languageCode = await Emarsys.getLanguageCode();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -916,11 +921,11 @@ Provides what is the actual sdkVersion in the SDK.
 
 ```javascript
 async getSdkVersion() {
-	try {
-		let sdkVersion = await Emarsys.getSdkVersion();
-	} catch (e) {
-		console.log(e);
-	}
+  try {
+    let sdkVersion = await Emarsys.getSdkVersion();
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -931,12 +936,12 @@ async getSdkVersion() {
 In order to receive the messageInbox content, you can use the `fetchMessages` method.
 
 ```javascript
-async  fetchMessages() {
-	try {
-		let  inboxData = await  Emarsys.inbox.fetchMessages()
-	} catch (e) {
-		console.log(e);
-	}
+async fetchMessages() {
+  try {
+    let inboxData = await Emarsys.inbox.fetchMessages()
+  } catch (e) {
+    console.log(e);
+  }
 }
 ```
 
@@ -945,14 +950,14 @@ async  fetchMessages() {
 To label a message with a tag, you can use `addTag` method. (for example: "OPENED", "SEEN" etc)
 
 ```javascript
-async  addTag() {
-	let  tag = "seen"
-	let  messageId = "12345"
-	try {
-		let  result = await  Emarsys.inbox.addTag(tag, messageId)
-	} catch (e) {
-		console.log(e)
-	}
+async addTag() {
+  let tag = "seen"
+  let messageId = "12345"
+  try {
+    let result = await Emarsys.inbox.addTag(tag, messageId)
+  } catch (e) {
+    console.log(e)
+  }
 }
 ```
 
@@ -961,13 +966,13 @@ async  addTag() {
 To remove a label from a message, you can use `removeTag` method.
 
 ```javascript
-async  removeTag() {
-	let  tag = "seen"
-	let  messageId = "12345"
-	try {
-		let  result = await  Emarsys.inbox.removeTag(tag, messageId)
-	} catch (e) {
-		console.log(e)
-	}
+async removeTag() {
+  let tag = "seen"
+  let messageId = "12345"
+  try {
+    let result = await Emarsys.inbox.removeTag(tag, messageId)
+  } catch (e) {
+    console.log(e)
+  }
 }
 ```
