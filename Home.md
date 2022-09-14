@@ -8,18 +8,17 @@
 	- [3. Clear Contact](#3-clear-contact "Clear Contact")
 	- [4. Track Custom Event](#4-track-custom-event "Track Custom Event")
 	- [5. Event Handler](#5-event-handler "Event Handler")
-        - [6. Rich Push Notifications](#6-rich-push-notifications "Rich Push Notifications")
 
 - [Push](#push "Push")
 	- [1. Set Push Token](#1-set-push-token "Set Push Token")
 	- [2. Clear Push Token](#2-clear-push-token "Clear Push Token")
 	- [3. Get Push Token](#3-get-push-token "Get Push Token")
-	- [4. Track Message Open](#4-track-message-open "Track Message Open")
+	- [4. Rich Push Notifications](#4-rich-push-notifications "Rich Push Notifications")
+	- [5. Silent Push](#5-silent-push "Silent Push")
 
 - [InApp](#inapp "InApp")
 	- [1. Pause](#1-pause "Pause")
 	- [2. Resume](#2-resume "Resume")
-	- [3. Set Event Handler](#3-set-event-handler "Set Event Handler")
 
 - [Predict](#predict "Predict")
 	- [1. Initialization](#1-initialization "Initialization")
@@ -67,7 +66,7 @@ Emarsys setup should be implemented nativity to ensure `setup` method is the fir
 
 Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
 
-## iOS
+### iOS
 > :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
 ```objective-c
 #import <EmarsysSDK/Emarsys.h>
@@ -89,15 +88,31 @@ The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `App
 }
 ```
 
-## Android
+#### Notification Center delegate
 
-### Firebase
+The recommended way of using the iOS SDK is to enable the SDK to automatically handle the arrived push messages and `trackMessageOpen` calls for you, please configure the delegate in `didFinishLaunchingWithOptions`.
+
+```objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+  //...  
+  [Emarsys setupWithConfig:config];
+  
+  UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
+  //...
+
+  return YES;
+}
+```
+
+### Android
+
+#### Firebase
 
 Follow Google's instructions to add the Google Play Services gradle plugin to your project: https://developers.google.com/android/guides/google-services-plugin
 
 In order for push notifications to work, you need to obtain Firebase Cloud Messaging credentials for your app. Follow the instruction for the native SDK here: https://github.com/emartech/android-emarsys-sdk/wiki/Obtaining-Firebase-Cloud-Messaging-credentials, then copy the `google-services.json` file to the `android/app` directory of your React Native project.
 
-### Emarsys SDK dependency
+#### Emarsys SDK dependency
 
 For the SDK initialization to work, an Emarsys SDK version corresponding to the one used by the wrapper has to be added to the Android project as a dependency. In the `dependencies` section of the `android/app/build.gradle`, add:
 
@@ -108,7 +123,7 @@ dependencies {
 }
 ```
 
-### Messaging service
+#### Messaging service
 
 When the push token arrives from Firebase, we need to set it using `Emarsys.push.setPushToken()`. The recommended way of using the Android SDK is to enable the SDK to automatically handle `setPushToken` and `trackMessageOpen` calls for you, please register the service in your `android/app/AndroidManifest.xml` file.
 
@@ -204,7 +219,7 @@ async trackCustomEvent() {
 
 ### 5. Event Handler
 
-## iOS
+### iOS
 In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `didFinishLaunchingWithOptions` method of the `AppDelegate`.
 
 ```objective-c
@@ -219,7 +234,8 @@ In order to react to an event triggered by push notification or in-app message, 
   return YES;
 }
 ```
-## Android
+
+### Android
 In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `onCreate` method of the `MainApplication.java` file.
 
 ```java
@@ -244,47 +260,14 @@ constructor() {
 }
 ```
 
-### 6. Rich Push Notifications
-
-## iOS
-
-Push notification could show media content and action buttons besides the title and body. Push notifications with these types of contents are called Rich Notifications.
-
-1. Add a new Notification Service Extension target to your project.
-
-2. Add the EmarsysNotificationService to this target in the Podfile.
-```
-target "Emarsys Sample" do
-  pod 'EmarsysSDK'
-end
-
-target "EMSNotificationService" do
-  pod 'EmarsysNotificationService'
-end
-```
-
-3. Install pods with the pod install command in the workspace directory via terminal.
-
-4. Open the `NotificationService.h` in the target, then:
-Import the <EmarsysNotificationService/EMSNotificationService.h>.
-Extend the class EMSNotificationService instead of UNNotificationServiceExtension.
-
-```objective-c
-#import <EmarsysNotificationService/EMSNotificationService.h>
-
-@interface NotificationService : EMSNotificationService
-
-@end
-```
-
 ## Push
 
 ### 1. Set Push Token
 
-## Android
+### Android
 The Emarsys SDK automatically handles setPushToken for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of MessagingService, please use the setPushToken() method, to set the pushToken.
 
-## iOS
+### iOS
 The pushToken has to be set natively when it arrives in `didRegisterForRemoteNotificationsWithDeviceToken` in the `AppDelegate`:
 ```objective-c
 - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
@@ -319,6 +302,53 @@ async pushToken() {
   } catch (e) {
     console.log(e);
   }
+}
+```
+
+### 4. Rich Push Notifications
+
+### iOS
+
+Push notification could show media content and action buttons besides the title and body. Push notifications with these types of contents are called Rich Notifications.
+
+1. Add a new Notification Service Extension target to your project.
+
+2. Add the EmarsysNotificationService to this target in the Podfile.
+```
+target 'Emarsys Sample' do
+  pod 'EmarsysSDK'
+end
+
+target 'EMSNotificationService' do
+  pod 'EmarsysNotificationService'
+end
+```
+
+3. Install pods with the pod install command in the workspace directory via terminal.
+
+4. Open the `NotificationService.h` in the target, then:
+Import the <EmarsysNotificationService/EMSNotificationService.h>.
+Extend the class EMSNotificationService instead of UNNotificationServiceExtension.
+
+```objective-c
+#import <EmarsysNotificationService/EMSNotificationService.h>
+
+@interface NotificationService : EMSNotificationService
+
+@end
+```
+
+### 5. Silent Push
+
+### iOS
+
+Silent messages arrives in `application:didReceivedRemoteNotification:fetchCompletionHandler:`, so in order to be able to handle them, call `handleMessageWithUserInfo:` method there
+
+```objective-c
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo
+    fetchCompletionHandler:(void (^)(UIBackgroundFetchResult result))completionHandler {
+    [Emarsys.push handleMessageWithUserInfo:userInfo];
+    completionHandler(UIBackgroundFetchResultNewData);
 }
 ```
 
