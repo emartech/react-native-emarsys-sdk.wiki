@@ -49,9 +49,17 @@
 	- [8. Get SdkVersion](#8-get-sdkversion "Get SdkVersion")
 
 - [Inbox](#inbox "Inbox")
-	- [1. fetchMessages](#1-fetchMessages "fetchMessages")
-	- [2. addTag](#2-addTag "addTag")
-	- [3. removeTag](#3-removeTag "removeTag")
+	- [1. Fetch Messages](#1-fetch-messages "Fetch Messages")
+	- [2. Add Tag](#2-add-tag "Add Tag")
+	- [3. Remove Tag](#3-remove-tag "Remove Tag")
+
+- [Geofence](#geofence "Geofence")
+	- [1. Request Always Authorization](#1-request-always-authorization "Request Always Authorization")
+	- [2. Enable](#2-enable "enaEnableble")
+	- [3. Disable](#3-disable "Disable")
+  - [4. Is Enabled](#4-is-enabled "Is Enabled")
+  - [5. Set Initial Enter Trigger Enabled](#5-set-initial-enter-trigger-enabled "Set Initial Enter Trigger Enabled")
+  - [6. Registered Geofences](#6-registered-geofences "Registered Geofences")
 
 ## Usage
 ```javascript
@@ -961,7 +969,7 @@ async getSdkVersion() {
 
 ## Inbox
 
-### 1. fetchMessages
+### 1. Fetch Messages
 
 In order to receive the messageInbox content, you can use the `fetchMessages` method.
 
@@ -975,7 +983,7 @@ async fetchMessages() {
 }
 ```
 
-### 2. addTag
+### 2. Add Tag
 
 To label a message with a tag, you can use `addTag` method. (for example: "OPENED", "SEEN" etc)
 
@@ -991,7 +999,7 @@ async addTag() {
 }
 ```
 
-### 3. removeTag
+### 3. Remove Tag
 
 To remove a label from a message, you can use `removeTag` method.
 
@@ -1001,6 +1009,147 @@ async removeTag() {
   let messageId = "12345"
   try {
     let result = await Emarsys.inbox.removeTag(tag, messageId)
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
+
+## Geofence
+
+Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region (represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
+
+### Currently supported triggers
+
+The geofence feature has two different trigger types: `ENTER` and `EXIT`.
+
+- `ENTER` triggers when the user reaches the bounds of the geofence and enters it.
+- `EXIT` triggers when the user reaches the bounds of the geofence and exits it.
+Note
+
+> `Note`
+> 
+> Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage.
+> 
+> Please be aware that our current geofencing solution only works well when there is no other geofencing solution used in the application.
+> ### iOS
+> We recommend to use at least 50m of radius, to ensure that the triggers happen. Based on the Apple documentation only 20 geofences/app can be used.
+> ### Android
+> We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen. Based on the Android documentation only 100 geofences/app can be used
+
+### Requirements
+
+### iOS
+
+For the location permissions the applications Info.plist must be extended with the following keys:
+
+```javascript
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>AlwaysUsage is a must have for region monitoring (or some description of your choice)</string>
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>AlwaysUsage is a must have for region monitoring (or some description of your choice)</string>
+```
+Make sure that your app is requesting the required permissions from the user. To make it easier, you can call our `requestAlwaysAuthorization` method.
+
+### Android
+
+For the location permissions the applications AndroidManifest.xml must be extended with the following permissions:
+
+```javascript
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
+Make sure that your app is requesting the required permissions from the user. From Android 12, the `ACCESS_FINE_LOCATION` also needs the `ACCESS_COARSE_LOCATION` permission, since the user can now prevent applications from accessing the precise location of the phone. In response to this, both `android.permission.ACCESS_COARSE_LOCATION` and `android.permission.ACCESS_FINE_LOCATION` permissions are mandatory for geofences to work.
+
+#### Limitations
+
+From Android 12, when the `ACCESS_FINE_LOCATION` permission is granted to the Application, the geofencing will work as before. If only `ACCESS_COARSE_LOCATION` is granted, then we can't guarantee that the geofences will trigger at the correct times.
+
+> `Important Note:` Geofencing is disabled on devices, that does not have Google Play Services!
+
+### 1. Request Always Authorization
+
+> Only available for iOS
+
+The `requestAlwaysAuthorization` method is responsible for asking the required permissions from the user. Calling this method is not necessary, if your app already asked the user for the permissions.
+
+
+```javascript
+async requestAlwaysAuthorization() {
+  try {
+    let result = await Emarsys.geofence.requestAlwaysAuthorization()
+  } catch (e) {
+    console.log(e);
+  }
+}
+```
+
+### 2. Enable
+
+The `enable` method is responsible for the activation of this feature
+
+```javascript
+async enable() {
+  try {
+    let result = await Emarsys.geofence.enable()
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
+
+### 3. Disable
+
+The `disable` method is responsible for disabling this feature
+
+```javascript
+async disable() {
+  try {
+    let result = await Emarsys.geofence.disable()
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
+
+### 4. Is Enabled
+
+The `isEnabled` method returns if the geofencing is currently enabled or not
+
+```javascript
+async isEnabled() {
+  try {
+    let result = await Emarsys.geofence.isEnabled()
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
+
+### 5. Set Initial Enter Trigger Enabled
+
+When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with `Enter` type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
+
+```javascript
+async setInitialEnterTriggerEnabled() {
+  try {
+    let result = await Emarsys.geofence.setInitialEnterTriggerEnabled(true)
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
+
+### 6. Registered Geofences
+
+You can access the registered geofences from the device using the registeredGeofences method.
+
+```javascript
+async registeredGeofences() {
+  try {
+    let registeredGeofences = await Emarsys.geofence.registeredGeofences()
   } catch (e) {
     console.log(e)
   }
