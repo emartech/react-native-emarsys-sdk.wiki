@@ -28,11 +28,10 @@
 	- [5. Track Category View](#5-track-category-view "Track Category View")
 	- [6. Track Search Term](#6-track-search-term "Track Search Term")
 	- [7. Track Tag](#7-track-tag "Track Tag")
-	- [8. Recommended Products](#8-recommended-products "Recommended Products")
+	- [8. Recommend Products](#8-recommend-products "Recommend### ###  Products")
 		- [8.1. Logic](#81-logic "Logic")
-		- [8.2. Query](#82-query "Query")
-		- [8.3. Limit](#83-limit "Limit")
-		- [8.4. Filters](#84-filters "Filters")
+		- [8.2. Logic options](#82-logic-options "Logic options")
+		- [8.3. Recommendation options](#83-recommendation-options "Recommendation options")
 	- [9. Track Recommendation Click](#9-track-recommendation-click "Track Recommendation Click")
 
 - [DeepLink](#deeplink "DeepLink")
@@ -544,11 +543,41 @@ async trackTag() {
 }
 ```
 
-### 8. Recommended Products
+### 8. Recommend Products
+
+With the Emarsys SDK you can ask for product recommendations based on different recommendation parameters.
+
+```javascript
+async recommendProducts() {
+  let logic = "HOME";
+  let logicOptions = {
+    variants: ["1", "2", "3"],
+  };
+  let recommendationOptions = {
+    availabilityZone: "es",
+    limit: 10,
+    filters: [{ 
+      type: "include", 
+      field: "category",
+      comparison: "is",
+      expectations: "Shoes>Pump"
+    },{
+      type: "exclude",
+      field: "category",
+      comparison: "IN",
+      expectations: [ "Shoes>Golf", "For Women>Shoes>Golf"]
+    }]
+  }
+
+  try {
+    let result = await Emarsys.predict.recommendProducts(logic, logicOptions, recommendationOptions)
+  } catch (e) {
+    console.log(e);
+  }
+}
+```
 
 #### 8.1 Logic
-
-With the Emarsys SDK you can ask for product recommendations based on different recommendation logics.
 
 > `Note`
 >
@@ -564,236 +593,54 @@ The currently supported logics are:
 - PERSONAL - based on current browsing and activity
 - HOME - based on most recent browsing behaviour
 
-#### 8.2 Query
+#### 8.2 Logic options
 
-Query string parameter extends recommended logics.
+This is an optional parameter.
 
-#### 8.3 Limit
-
-You can limit the number of recommended products received by defining a limit.
-
-#### 8.4 Filters
-
-You can filter product recommendations with the SDK by building RecommendationFilters. 
-
-
-- type (String)- There are two types of filters: exclude or include.
-- field (String) - This argument extends Type of recommended logics.
-- comparison (String) - In every case there are four types of comparators you can use to compare your chosen field to expectations:
-	- is - checking if the field is matching the value.
-	- in - any of the values has a match with the field.
-	- has - One of the field values is equal to expectation value (applicable only to fields containing multiple values).
-	- overlaps - One or more of the field values are found in expectation values (applicable only to fields containing multiple values).
-- expectations - (String/Array of strings) - This argument extends Comparison of recommended logics.
+Either `query`, `cartItems`, or `variants`
+- query - Query string extends recommended logics. For logics: SEARCH, RELATED, CATEGORY, ALSO_BOUGHT, POPULAR
+- cartItems - Array of cartItems, can be empty. For logic: CART
+- variants - Array of variants. For logics: HOME, PERSONAL
 
 ```javascript
-async recommendProducts() {
-  let logic = "CATEGORY";
-
-  try {
-    let result = await Emarsys.predict.recommendProducts(logic);
-  } catch (e) {
-    console.log(e);
-  }
+let logicOptions = {
+  query: "Shoes>Pump"
 }
 ```
-
 ```javascript
-async recommendProductsQuery() {
-  let logic = "POPULAR";
-  let query = "Shoes>Pump";
-
-  try {
-    let result = await Emarsys.predict.recommendProductsQuery(logic, query);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-```javascript
-async recommendProductsCartItems() {
-  let logic = "CART";
-  let cartItems = [{
-    itemId: "103",
-    price: 9.22,
-    quantity: 2.4,
-  }, {
-    itemId: "108",
-    price: 89.99,
-    quantity: 6.5,
-  }];
-
-  try {
-    let result = await Emarsys.predict.recommendProductsCartItems(logic, cartItems);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-```javascript
-async recommendProductsLimit() {
-  let logic = "RELATED";
-  let limit = 1;
-
-  try {
-    let result = await Emarsys.predict.recommendProductsLimit(logic, limit);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-```javascript
-async recommendProductsQueryLimit() {
-  let logic = "POPULAR";
-  let query = "Shoes>Pump";
-  let limit = 2;
-
-  try {
-    let result = await Emarsys.predict.recommendProductsQueryLimit(logic, query, limit);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-```javascript
-async recommendProductsCartItemsLimit() {
-  let logic = "CART";
-  let cartItems = [{
-    itemId: "103",
-    price: 299,
+let logicOptions = {
+  cartItems: [{
+    itemId: "ID of the Cart Item 1",
+    price: 1.66,
     quantity: 26.4,
   }, {
-    itemId: "108",
-    price: 289.99,
+    itemId: "ID of the Cart Item 2",
+    price: 2.88,
     quantity: 56.5,
-  }];
-  let limit = 4;
-
-  try {
-    let result = await Emarsys.predict.recommendProductsCartItemsLimit(logic, cartItems, limit);
-  } catch (e) {
-    console.log(e);
-  }
+  }]
 }
 ```
-
 ```javascript
-async recommendProductsFilters() {
-  let logic = "POPULAR";
-  let filters = {
-    type: "include",
-    field: "category",
-    comparison: "is",
-    expectations: "For Women",
-  };
-
-  try {
-    let result = await Emarsys.predict.recommendProductsFilters(logic, filters);
-  } catch (e) {
-    console.log(e);
-  }
+let logicOptions = {
+  variants: ["1", "2", "3"]
 }
 ```
 
-```javascript
-async recommendProductsQueryFilters() {
-  let logic = "CATEGORY";
-  let query = "Shoes>Pump";
-  let filters = {
-    type: "include",
-    field: "category",
-    comparison: "IN",
-    expectations: [ "Shoes>Pump", "For Women>Shoes>Golf"],
-  };
+#### 8.3 Recommendation options
 
-  try {
-    let result = await Emarsys.predict.recommendProductsQueryFilters(logic, query, filters);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
+This is an optional parameter.
 
-```javascript
-async recommendProductsCartItemsFilters() {
-  let logic = "CART";
-  let cartItems = [{
-    itemId: "103",
-    price: 299,
-    quantity: 26.4,
-  }, {
-    itemId: "108",
-    price: 289.99,
-    quantity: 56.5,
-  }];
-  let filters = {};
-
-  try {
-    let result = await Emarsys.predict.recommendProductsCartItemsFilters(logic, cartItems, filters);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-```javascript
-async recommendProductsLimitFilters() {
-  let logic = "POPULAR";
-  let limit = 5;
-  let filters = {};
-
-  try {
-    let result = await Emarsys.predict.recommendProductsLimitFilters(logic, limit, filters);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-```javascript
-async recommendProductsQueryLimitFilters() {
-  let logic = "CATEGORY";
-  let query = "Shoes>Pump";
-  let limit = 5;
-  let filters = {};
-
-  try {
-    let result = await Emarsys.predict.recommendProductsQueryLimitFilters(logic, query, limit, filters);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-```javascript
-async recommendProductsCartItemsLimitFilters() {
-  let logic = "CART";
-  let cartItems = [
-    {
-      itemId: "103",
-      price: 299,
-      quantity: 26.4,
-    },
-    {
-      itemId: "108",
-      price: 289.99,
-      quantity: 56.5,
-    },
-  ];
-  let limit = 5;
-  let filters = {};
-
-  try {
-    let result = await Emarsys.predict.recommendProductsCartItemsLimitFilters(logic, cartItems, limit, filters);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
+- availabilityZone - You can personalize the recommendation further by setting the availabilityZones parameter of the recommendation, to only recommend the locally available products. This is an optional parameter.
+- limit - You can limit the number of recommended products received by defining a limit. This is an optional parameter, by default its value is 5.
+- filters - You can filter product recommendations with the SDK by building RecommendationFilters. This is an optional parameter.
+    - type - There are two types of filters: exclude or include.
+    - field - String extends Type of recommended logics.
+    - comparison - In every case there are four types of comparators you can use to compare your chosen field to expectations:
+        - is - checking if the field is matching the value.
+        - in - any of the values has a match with the field.
+        - has - One of the field values is equal to expectation value (applicable only to fields containing multiple values).
+        - overlaps - One or more of the field values are found in expectation values (applicable only to fields containing multiple values).
+    - expectations - String/Array of strings extends Comparison of recommended logics.
 
 ### 9. Track Recommendation Click
 
