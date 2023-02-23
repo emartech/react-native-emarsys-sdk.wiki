@@ -28,7 +28,7 @@
 	- [5. Track Category View](#5-track-category-view "Track Category View")
 	- [6. Track Search Term](#6-track-search-term "Track Search Term")
 	- [7. Track Tag](#7-track-tag "Track Tag")
-	- [8. Recommend Products](#8-recommend-products "Recommend### ###  Products")
+	- [8. Recommend Products](#8-recommend-products "Recommend Products")
 		- [8.1. Logic](#81-logic "Logic")
 		- [8.2. Logic options](#82-logic-options "Logic options")
 		- [8.3. Recommendation options](#83-recommendation-options "Recommendation options")
