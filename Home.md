@@ -17,8 +17,11 @@
 	- [5. Silent Push](#5-silent-push "Silent Push")
 
 - [InApp](#inapp "InApp")
-	- [1. Pause](#1-pause "Pause")
-	- [2. Resume](#2-resume "Resume")
+	- [1. Overlay InApp](#1-overlay-inapp "Overlay InApp")
+		- [1.1. Pause](#11-pause "Pause")
+		- [1.2. Resume](#12-resume "Resume")
+	- [2. Inline InApp](#2-inline-inapp "Inline InApp")
+		- [2.1. Load InApp](#21-load-inapp "Load InApp")
 
 - [Predict](#predict "Predict")
 	- [1. Initialization](#1-initialization "Initialization")
@@ -361,7 +364,9 @@ Silent messages arrives in `application:didReceivedRemoteNotification:fetchCompl
 
 ## InApp
 
-### 1. Pause
+### 1. Overlay InApp
+
+#### 1.1. Pause
 
 When a critical activity starts and should not be interrupted by InApp, use pause to pause InApp messages.
 
@@ -375,7 +380,7 @@ async pause() {
 }
 ```
 
-### 2. Resume
+#### 1.2. Resume
 
 In order to show in-app messages after being paused, use the resume method.
 
@@ -387,6 +392,38 @@ async resume() {
     console.log(e);
   }
 }
+```
+
+### 2. Inline InApp
+
+In-App message, that takes place in the application's view hierarchy. Multiple inline in-app components are allowed in one screen.
+
+Create the view with component `Emarsys.InlineInAppView`.
+
+```javascript
+<Emarsys.InlineInAppView ref={this.inlineInAppView}
+  style={{width: "100%", height: this.state.inlineInAppViewHeight}}
+  onAppEvent={(eventName, payload) => {
+    showAlert(eventName, JSON.stringify(payload))
+  }}
+  onCompleted={error => {
+    if (error == null) {
+      this.setState({ inlineInAppViewHeight: 125 })
+    } else {
+      console.log(error)
+    }
+  }}
+  onClose={_ => {
+    this.setState({ inlineInAppViewHeight: 0 })
+  }} />
+```
+
+#### 2.1. Load InApp
+
+In order to load the inline in-app, `loadInApp` must be called with the corresponding viewId.
+
+```javascript
+this.inlineInAppView.current.loadInApp('view-id')
 ```
 
 ## Predict
