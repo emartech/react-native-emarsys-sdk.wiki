@@ -1,4 +1,5 @@
 
+
 #### Contents
 
 - [Usage](#usage "Usage")
@@ -52,8 +53,9 @@
 
 - [Inbox](#inbox "Inbox")
 	- [1. Fetch Messages](#1-fetch-messages "Fetch Messages")
-	- [2. Add Tag](#2-add-tag "Add Tag")
-	- [3. Remove Tag](#3-remove-tag "Remove Tag")
+	- [2. Message Tag](#2-message-tag "Message Tag")
+		- [2.1 Add Tag](#21-add-tag "Add Tag")
+		- [2.2 Remove Tag](#22-remove-tag "Remove Tag")
 
 - [Geofence](#geofence "Geofence")
 	- [1. Request Always Authorization](#1-request-always-authorization "Request Always Authorization")
@@ -853,9 +855,10 @@ async getSdkVersion() {
 
 ## Inbox
 
+
 ### 1. Fetch Messages
 
-In order to receive the messageInbox content, you can use the `fetchMessages` method.
+In order to receive the message Inbox content, you can use the `fetchMessages` method.
 
 ```javascript
 async fetchMessages() {
@@ -867,7 +870,23 @@ async fetchMessages() {
 }
 ```
 
-### 2. Add Tag
+### 2. Message Tag
+Tags are to be used to set the status of the inbox message, e.g. opened, seen etc. There are 6 tags in total and the details are confirmed in the table below. App developers can add the tags seen, opened, pinned and deleted. It is important to note all the tags though as they will be included in the message payload in the SDK Tag field. Depending on the tag included in the message, the message could be handled differently by the app. An example would be that messages tagged with "high" (for High Priority) could be visible flagged/highlighted by the contact.
+
+
+> [!WARNING]  
+> Only the tags specified below are supported. Any custom tags created will not work.
+
+| Tag Name | Tag | Description | Where it can be added
+|  -----  |  -----  | ----- | -----
+| High Priority | high | Marketer setting of high priority message. You can activate this tag from your inbox-campaign by ticking the relevant  [checkbox](https://help.emarsys.com/hc/en-us/articles/360012441317-end-user-guides-mobile-engage-inbox-campaigns). Your developers have to graphically represent this setting in the app inbox. | Emarsys UI |
+| Cancelled | cancelled | Marketer cancelled the message. This tag is automatically added to your inbox campaign when you [recall](https://help.emarsys.com/hc/en-us/articles/360012441317-end-user-guides-mobile-engage-inbox-campaigns) it. | Emarsys UI
+| Seen | seen | Inbox messages visible in the app inbox but not opened | Mobile App via the SDK
+| Opened | opened | Messages opened on the app | Mobile App via the SDK
+| Pinned | pinned | Messages that are pinned as favourite by the contact | Mobile App via the SDK
+| Deleted | deleted | Messages that are deleted in the app UI | Both Emarsys UI and/or Mobile App via the SDK
+
+#### 2.1 Add Tag
 
 To label a message with a tag, you can use `addTag` method. (for example: "OPENED", "SEEN" etc)
 
@@ -883,7 +902,7 @@ async addTag() {
 }
 ```
 
-### 3. Remove Tag
+#### 2. Remove Tag
 
 To remove a label from a message, you can use `removeTag` method.
 
