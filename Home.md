@@ -76,9 +76,11 @@ import Emarsys from "react-native-emarsys-wrapper";
 ### 1. Init
 Emarsys setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
 
-Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
+
 
 ### iOS
+Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
+
 > :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
 ```objective-c
 #import <EmarsysSDK/Emarsys.h>
