@@ -70,35 +70,55 @@
 import Emarsys from "react-native-emarsys-wrapper";
 ```
 
-
 ## Initialization
 
 ### 1. Init
 Emarsys setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
 
-
-
 ### iOS
 Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
 
 > :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
+
+The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
+
+objective-c
 ```objective-c
 #import <EmarsysSDK/Emarsys.h>
 #import <EmarsysSDK/EMSConfig.h>
 #import <RNEmarsysWrapper/RNEmarsysEventHandler.h>
 ```
 
-The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-  //...  
-  EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
-    [builder setMobileEngageApplicationCode:@"EMSXX-XXXXX"]; // your application code
-    [builder setMerchantId:@"XXXXXXXXXXXXX"];  // your predict merchant ID
-  }];
-  [Emarsys setupWithConfig:config];
-  //...
-  return YES;
+	//...
+	EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
+		[builder setMobileEngageApplicationCode:@<APPLICATION_CODE>]; // your application code
+		[builder setMerchantId:@<MERCHANT_ID>];  // your predict merchant ID
+	}];
+	[Emarsys setupWithConfig:config];
+	//...
+	return YES;
+}
+```
+
+swift
+```swift
+import EmarsysSDK
+import RNEmarsysEventHandler
+```
+
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+	//...
+	let config = EMSConfig.make { (build) in 
+		build.setMobileEngageApplicationCode(<APPLICATION_CODE>)
+		build.setMerchantId(<MERCHANT_ID>)
+		build.enableConsoleLogLevels([EMSLogLevel.basic, EMSLogLevel.error, EMSLogLevel.info, EMSLogLevel.debug])
+	}
+	Emarsys.setup(config: config)
+	//...
+	return true
 }
 ```
 
@@ -106,15 +126,25 @@ The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `App
 
 The recommended way of using the iOS SDK is to enable the SDK to automatically handle the arrived push messages and `trackMessageOpen` calls for you, please configure the delegate in `didFinishLaunchingWithOptions`.
 
+objective-c
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-  //...  
-  [Emarsys setupWithConfig:config];
-  
-  UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
-  //...
+	//...
+	[Emarsys setupWithConfig:config];
+	UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
+	//...
+	return YES;
+}
+```
 
-  return YES;
+swift
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+	//...
+	Emarsys.setup(config: config)
+	UNUserNotificationCenter.current().delegate = Emarsys.push
+	//...
+	return true
 }
 ```
 
@@ -143,9 +173,9 @@ When the push token arrives from Firebase, we need to set it using `Emarsys.push
 
 ```xml
 <service android:name="com.emarsys.service.EmarsysFirebaseMessagingService">
-  <intent-filter>
-    <action android:name="com.google.firebase.MESSAGING_EVENT" />
-  </intent-filter>
+	<intent-filter>
+		<action android:name="com.google.firebase.MESSAGING_EVENT" />
+	</intent-filter>
 </service>
 ```
 
@@ -161,16 +191,16 @@ For receiving push notifications in the background to work, the SDK has to be in
 
 ```java
 public void onCreate() {
-  super.onCreate();
-  SoLoader.init(this, /* native exopackage */ false);
-  EmarsysConfig config = new EmarsysConfig.Builder()
-    .application(this)
-    .applicationCode("EMSAA-00000") // your application code
-    .merchantId("XXXXXXXXXXXXX") // your predict merchant ID
-    .enableVerboseConsoleLogging()
-    .build();
-  Emarsys.setup(config);
-  createNotificationChannels();
+	super.onCreate();
+	SoLoader.init(this, /* native exopackage */ false);
+	EmarsysConfig config = new EmarsysConfig.Builder()
+		.application(this)
+		.applicationCode("EMSAA-00000") // your application code
+		.merchantId("XXXXXXXXXXXXX") // your predict merchant ID
+		.enableVerboseConsoleLogging()
+		.build();
+	 Emarsys.setup(config);
+	createNotificationChannels();
 }
 ```
 
@@ -236,6 +266,7 @@ async trackCustomEvent() {
 ### iOS
 In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `didFinishLaunchingWithOptions` method of the `AppDelegate`.
 
+objective-c
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
   //...  
@@ -246,6 +277,18 @@ In order to react to an event triggered by push notification or in-app message, 
   [rnEMSEventHandler setEventHandlers];
 
   return YES;
+}
+```
+
+swift
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+	//...
+	Emarsys.setup(config: config)
+	UNUserNotificationCenter.current().delegate = Emarsys.push
+	let rnEMSEventHandler = RNEmarsysEventHandler()
+	rnEMSEventHandler.setEventHandlers()
+	return true
 }
 ```
 
@@ -283,11 +326,20 @@ The Emarsys SDK automatically handles setPushToken for the device and it is reco
 
 ### iOS
 The pushToken has to be set natively when it arrives in `didRegisterForRemoteNotificationsWithDeviceToken` in the `AppDelegate`:
+
+objective-c
 ```objective-c
 - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
     [Emarsys.push setPushToken:deviceToken
                completionBlock:^(NSError *error) {
                }];
+}
+```
+
+swift
+```swift
+func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+	Emarsys.push.setPushToken(deviceToken)
 }
 ```
 
@@ -344,6 +396,7 @@ end
 Import the <EmarsysNotificationService/EMSNotificationService.h>.
 Extend the class EMSNotificationService instead of UNNotificationServiceExtension.
 
+objective-c
 ```objective-c
 #import <EmarsysNotificationService/EMSNotificationService.h>
 
@@ -352,18 +405,36 @@ Extend the class EMSNotificationService instead of UNNotificationServiceExtensio
 @end
 ```
 
+swift
+```swift
+import EmarsysNotificationService
+
+class NotificationService: EMSNotificationService {
+
+}
+```
+
 ### 5. Silent Push
 
 ### iOS
 
 Silent messages arrives in `application:didReceivedRemoteNotification:fetchCompletionHandler:`, so in order to be able to handle them, call `handleMessageWithUserInfo:` method there
 
+objective-c
 ```objective-c
 - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo
     fetchCompletionHandler:(void (^)(UIBackgroundFetchResult result))completionHandler {
     [Emarsys.push handleMessageWithUserInfo:userInfo];
     completionHandler(UIBackgroundFetchResultNewData);
 }
+```
+
+swift
+```swift
+override func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+	Emarsys.push.handleMessage(userInfo: userInfo)
+	completionHandler(.newData)
+    }
 ```
 
 ## InApp
