@@ -105,7 +105,7 @@ objective-c
 swift
 ```swift
 import EmarsysSDK
-import RNEmarsysEventHandler
+import RNEmarsysWrapper
 ```
 
 ```swift
