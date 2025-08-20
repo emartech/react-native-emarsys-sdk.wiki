@@ -187,23 +187,40 @@ android:name="com.emarsys.mobileengage.small_notification_icon"
 android:resource="@drawable/notification_icon"
 >
 ```
-For receiving push notifications in the background to work, the SDK has to be initialised in the `onCreate` method of the `MainApplication.java` file.
+For receiving push notifications in the background to work, the SDK has to be initialised in the `onCreate` method of the `MainApplication`.
 
+java
 ```java
 public void onCreate() {
-	super.onCreate();
-	SoLoader.init(this, /* native exopackage */ false);
-	EmarsysConfig config = new EmarsysConfig.Builder()
-		.application(this)
-		.applicationCode("EMSAA-00000") // your application code
-		.merchantId("XXXXXXXXXXXXX") // your predict merchant ID
-		.enableVerboseConsoleLogging()
-		.build();
-	 Emarsys.setup(config);
-	createNotificationChannels();
+    super.onCreate();
+    //...
+    EmarsysConfig config = new EmarsysConfig.Builder()
+        .application(this)
+        .applicationCode("EMSAA-00000") // your application code
+        .merchantId("XXXXXXXXXXXXX") // your predict merchant ID
+        .enableVerboseConsoleLogging()
+        .build();
+    Emarsys.setup(config);
+    createNotificationChannels();
+    //...
 }
 ```
 
+kotlin
+```kotlin
+override fun onCreate() {
+    super.onCreate()
+    //...
+    val config = EmarsysConfig(
+        application = this,
+        applicationCode = "EMSAA-00000", // your application code
+        merchantId = "XXXXXXXXXXXXX", // your predict merchant ID
+        verboseConsoleLoggingEnabled = true)
+    Emarsys.setup(config)
+    createNotificationChannels()
+    //...
+}
+```
 
 ### 2. Set Contact
 
@@ -293,8 +310,9 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```
 
 ### Android
-In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `onCreate` method of the `MainApplication.java` file.
+In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `onCreate` method of the `MainApplication`.
 
+java
 ```java
 public void onCreate() {
   super.onCreate();
@@ -302,6 +320,17 @@ public void onCreate() {
   // Has to come after SoLoader.init and after Emarsys set up
   RNEmarsysEventHandler eventHandler = RNEmarsysEventHandler.getInstance();
   eventHandler.setEventHandlers();
+}
+```
+
+kotlin
+```kotlin
+override fun onCreate() {
+  super.onCreate()
+  // ...
+  // Has to come after SoLoader.init and after Emarsys set up
+  val eventHandler = RNEmarsysEventHandler.getInstance()
+  eventHandler.setEventHandlers()
 }
 ```
 
