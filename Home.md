@@ -2,83 +2,92 @@
 
 #### Contents
 
-- [Usage](#usage "Usage")
-- [Initialization](#initialization "Initialization")
-	- [1. Init](#1-init "Init")
-	- [2. Set Contact](#2-set-contact "Set Contact")
-	- [3. Clear Contact](#3-clear-contact "Clear Contact")
-	- [4. Track Custom Event](#4-track-custom-event "Track Custom Event")
-	- [5. Event Handler](#5-event-handler "Event Handler")
+- [Native Integration](#native-integration)
+  - [Setup](#setup)
+    - [iOS](#ios)
+      - [SDK Initialisation](#sdk-initialisation)
+    - [Android](#android)
+      - [Firebase](#firebase)
+      - [Emarsys SDK dependency](#emarsys-sdk-dependency)
+      - [Messaging service](#messaging-service)
+      - [SDK Initialisation](#sdk-initialisation-1)
+  - [Set Push Token](#set-push-token)
+    - [Android](#android-1)
+    - [iOS](#ios-1)
+    - [4. Rich Push Notifications](#4-rich-push-notifications)
+    - [iOS](#ios-2)
+    - [5. Silent Push](#5-silent-push)
+    - [iOS](#ios-3)
+  - [Geofence](#geofence)
+    - [iOS](#ios-4)
+    - [Android](#android-2)
+      - [Limitations](#limitations)
+- [React Native Integration](#react-native-integration)
+  - [Usage](#usage)
+  - [Contact Management](#contact-management)
+    - [2. Set Contact](#2-set-contact)
+    - [3. Clear Contact](#3-clear-contact)
+  - [Tracking Custom Events](#tracking-custom-events)
+  - [Event Handler](#event-handler)
+  - [Push](#push)
+    - [1. Set Push Token](#1-set-push-token)
+    - [2. Clear Push Token](#2-clear-push-token)
+    - [3. Get Push Token](#3-get-push-token)
+  - [InApp](#inapp)
+    - [1. Overlay InApp](#1-overlay-inapp)
+      - [1.1. Pause](#11-pause)
+      - [1.2. Resume](#12-resume)
+    - [2. Inline InApp](#2-inline-inapp)
+      - [2.1. Load InApp](#21-load-inapp)
+  - [Predict](#predict)
+    - [1. Initialization](#1-initialization)
+    - [2. Track Cart](#2-track-cart)
+    - [3. Track Purchase](#3-track-purchase)
+    - [4. Track Item View](#4-track-item-view)
+    - [5. Track Category View](#5-track-category-view)
+    - [6. Track Search Term](#6-track-search-term)
+    - [7. Track Tag](#7-track-tag)
+    - [8. Recommend Products](#8-recommend-products)
+      - [8.1 Logic](#81-logic)
+      - [8.2 Logic options](#82-logic-options)
+      - [8.3 Recommendation options](#83-recommendation-options)
+    - [9. Track Recommendation Click](#9-track-recommendation-click)
+  - [DeepLink](#deeplink)
+    - [1. Track Deep Link](#1-track-deep-link)
+  - [Config](#config)
+    - [1. Change ApplicationCode](#1-change-applicationcode)
+    - [2. Change MerchantId](#2-change-merchantid)
+    - [3. Get ApplicationCode](#3-get-applicationcode)
+    - [4. Get MerchantId](#4-get-merchantid)
+    - [5. Get ContactFieldId](#5-get-contactfieldid)
+    - [6. Get HardwareId](#6-get-hardwareid)
+    - [7. Get LanguageCode](#7-get-languagecode)
+    - [8. Get SdkVersion](#8-get-sdkversion)
+  - [Inbox](#inbox)
+    - [1. Fetch Messages](#1-fetch-messages)
+    - [2. Message Tag](#2-message-tag)
+      - [2.1 Add Tag](#21-add-tag)
+      - [2. Remove Tag](#2-remove-tag)
+  - [Geofence](#geofence-1)
+    - [Currently supported triggers](#currently-supported-triggers)
+    - [1. Request Always Authorization](#1-request-always-authorization)
+    - [2. Enable](#2-enable)
+    - [3. Disable](#3-disable)
+    - [4. Is Enabled](#4-is-enabled)
+    - [5. Set Initial Enter Trigger Enabled](#5-set-initial-enter-trigger-enabled)
+    - [6. Registered Geofences](#6-registered-geofences)
 
-- [Push](#push "Push")
-	- [1. Set Push Token](#1-set-push-token "Set Push Token")
-	- [2. Clear Push Token](#2-clear-push-token "Clear Push Token")
-	- [3. Get Push Token](#3-get-push-token "Get Push Token")
-	- [4. Rich Push Notifications](#4-rich-push-notifications "Rich Push Notifications")
-	- [5. Silent Push](#5-silent-push "Silent Push")
+# Native Integration
 
-- [InApp](#inapp "InApp")
-	- [1. Overlay InApp](#1-overlay-inapp "Overlay InApp")
-		- [1.1. Pause](#11-pause "Pause")
-		- [1.2. Resume](#12-resume "Resume")
-	- [2. Inline InApp](#2-inline-inapp "Inline InApp")
-		- [2.1. Load InApp](#21-load-inapp "Load InApp")
-
-- [Predict](#predict "Predict")
-	- [1. Initialization](#1-initialization "Initialization")
-	- [2. Track Cart](#2-track-cart "Track Cart")
-	- [3. Track Purchase](#3-track-purchase "Track Purchase")
-	- [4. Track Item View](#4-track-item-view "Track Item View")
-	- [5. Track Category View](#5-track-category-view "Track Category View")
-	- [6. Track Search Term](#6-track-search-term "Track Search Term")
-	- [7. Track Tag](#7-track-tag "Track Tag")
-	- [8. Recommend Products](#8-recommend-products "Recommend Products")
-		- [8.1. Logic](#81-logic "Logic")
-		- [8.2. Logic options](#82-logic-options "Logic options")
-		- [8.3. Recommendation options](#83-recommendation-options "Recommendation options")
-	- [9. Track Recommendation Click](#9-track-recommendation-click "Track Recommendation Click")
-
-- [DeepLink](#deeplink "DeepLink")
-	- [1. Track Deep Link](#1-track-deep-link "Track Deep Link")
-
-- [ApplicationCode and merchantId change](#applicationcode-and-merchantid-change "ApplicationCode and merchantId change")
-	- [1. Change ApplicationCode](#1-change-applicationcode "Change ApplicationCode")
-	- [2. Change MerchantId](#2-change-merchantid "Change MerchantId")
-	- [3. Get ApplicationCode](#3-get-applicationcode "Get ApplicationCode")
-	- [4. Get MerchantId](#4-get-merchantid "Get MerchantId")
-	- [5. Get ContactFieldId](#5-get-contactfieldid "Get ContactFieldId")
-	- [6. Get HardwareId](#6-get-hardwareid "Get HardwareId")
-	- [7. Get Language Code](#7-get-languagecode "Get LanguageCode")
-	- [8. Get SdkVersion](#8-get-sdkversion "Get SdkVersion")
-
-- [Inbox](#inbox "Inbox")
-	- [1. Fetch Messages](#1-fetch-messages "Fetch Messages")
-	- [2. Message Tag](#2-message-tag "Message Tag")
-		- [2.1 Add Tag](#21-add-tag "Add Tag")
-		- [2.2 Remove Tag](#22-remove-tag "Remove Tag")
-
-- [Geofence](#geofence "Geofence")
-	- [1. Request Always Authorization](#1-request-always-authorization "Request Always Authorization")
-	- [2. Enable](#2-enable "enaEnableble")
-	- [3. Disable](#3-disable "Disable")
-  - [4. Is Enabled](#4-is-enabled "Is Enabled")
-  - [5. Set Initial Enter Trigger Enabled](#5-set-initial-enter-trigger-enabled "Set Initial Enter Trigger Enabled")
-  - [6. Registered Geofences](#6-registered-geofences "Registered Geofences")
-
-## Usage
-```javascript
-import Emarsys from "react-native-emarsys-wrapper";
-```
-
-## Initialization
-
-### 1. Init
+## Setup
 Emarsys setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
 
 ### iOS
 Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
 
 > :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
+
+#### SDK Initialisation
 
 The SDK initialisation should be done in `didFinishLaunchingWithOptions` in `AppDelegate`.
 
@@ -91,14 +100,19 @@ objective-c
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-	//...
-	EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
-		[builder setMobileEngageApplicationCode:@<APPLICATION_CODE>]; // your application code
-		[builder setMerchantId:@<MERCHANT_ID>];  // your predict merchant ID
-	}];
-	[Emarsys setupWithConfig:config];
-	//...
-	return YES;
+  //...
+  EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder * builder) {
+    [builder setMobileEngageApplicationCode:@<APPLICATION_CODE>]; // your application code
+    [builder setMerchantId:@<MERCHANT_ID>];  // your predict merchant ID
+  }];
+	
+  // enable the SDK to automatically handle the arrived push messages
+  UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
+
+  RNEmarsysEventHandler *rnEMSEventHandler = [RNEmarsysEventHandler allocWithZone: nil];
+  [rnEMSEventHandler setEventHandlers];
+  //...
+  return YES;
 }
 ```
 
@@ -110,41 +124,21 @@ import RNEmarsysWrapper
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-	//...
-	let config = EMSConfig.make { (build) in 
-		build.setMobileEngageApplicationCode(<APPLICATION_CODE>)
-		build.setMerchantId(<MERCHANT_ID>)
-		build.enableConsoleLogLevels([EMSLogLevel.basic, EMSLogLevel.error, EMSLogLevel.info, EMSLogLevel.debug])
-	}
-	Emarsys.setup(config: config)
-	//...
-	return true
-}
-```
+  //...
+  let config = EMSConfig.make { (build) in 
+    build.setMobileEngageApplicationCode(<APPLICATION_CODE>)
+    build.setMerchantId(<MERCHANT_ID>)
+    build.enableConsoleLogLevels([EMSLogLevel.basic, EMSLogLevel.error, EMSLogLevel.info, EMSLogLevel.debug])
+  }
+  Emarsys.setup(config: config)
+  
+  // enable the SDK to automatically handle the arrived push messages
+  UNUserNotificationCenter.current().delegate = Emarsys.push
 
-#### Notification Center delegate
-
-The recommended way of using the iOS SDK is to enable the SDK to automatically handle the arrived push messages and `trackMessageOpen` calls for you, please configure the delegate in `didFinishLaunchingWithOptions`.
-
-objective-c
-```objective-c
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+  let rnEMSEventHandler = RNEmarsysEventHandler()
+  rnEMSEventHandler.setEventHandlers()
 	//...
-	[Emarsys setupWithConfig:config];
-	UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
-	//...
-	return YES;
-}
-```
-
-swift
-```swift
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-	//...
-	Emarsys.setup(config: config)
-	UNUserNotificationCenter.current().delegate = Emarsys.push
-	//...
-	return true
+  return true
 }
 ```
 
@@ -173,13 +167,13 @@ When the push token arrives from Firebase, we need to set it using `Emarsys.push
 
 ```xml
 <service android:name="com.emarsys.service.EmarsysFirebaseMessagingService">
-	<intent-filter>
+  <intent-filter>
 		<action android:name="com.google.firebase.MESSAGING_EVENT" />
 	</intent-filter>
 </service>
 ```
 
-Additionally, you can set a custom notification icon, by specifying it as a meta-data in your application tag:
+Additionally, you can set a custom notification icon, by specifying it as a `meta-data` in your application tag:
 
 ```xml
 <meta-data
@@ -187,6 +181,9 @@ android:name="com.emarsys.mobileengage.small_notification_icon"
 android:resource="@drawable/notification_icon"
 >
 ```
+
+#### SDK Initialisation
+
 For receiving push notifications in the background to work, the SDK has to be initialised in the `onCreate` method of the `MainApplication`.
 
 java
@@ -201,6 +198,10 @@ public void onCreate() {
         .enableVerboseConsoleLogging()
         .build();
     Emarsys.setup(config);
+
+    RNEmarsysEventHandler eventHandler = RNEmarsysEventHandler.getInstance();
+    eventHandler.setEventHandlers();
+
     createNotificationChannels();
     //...
 }
@@ -209,152 +210,30 @@ public void onCreate() {
 kotlin
 ```kotlin
 override fun onCreate() {
-    super.onCreate()
-    //...
-    val config = EmarsysConfig(
-        application = this,
-        applicationCode = "EMSAA-00000", // your application code
-        merchantId = "XXXXXXXXXXXXX", // your predict merchant ID
-        verboseConsoleLoggingEnabled = true)
-    Emarsys.setup(config)
-    createNotificationChannels()
-    //...
-}
-```
-
-### 2. Set Contact
-
-**The `setContactFieldId` should not be set to `3` (email). In order to prevent your customers' personal data (PII) being stored in our cloud infrastructure, we require use of unique, non-guessable and immutable contact identifiers. Customer ID's are considered secure. Salted email hash is no longer supported for new Mobile Engage implementations. To make sure the behavioural tracking is cross devices (i.e. mobile and web), the Web Extend contact ID should also use Customer ID and match that used on mobile.**
-
-After the application setup is finished, you can use `setContact` method to identify the user with `contactFieldId` and `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage. 
-
-```javascript
-async setContact() {
-  let contactFieldId = 100010824;
-  let contactFieldValue = "7c3df9f3";
-
-  try {
-    let result = await Emarsys.setContact(contactFieldId, contactFieldValue);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-### 3. Clear Contact
-
-When the user signs out, we should use the `clearContact` method. The method is going to automatically log in an anonymous user instead of the one leaving.
-
-> `Note`
->
-> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
-
-```javascript
-async clearContact() {
-  try {
-    let result = await Emarsys.clearContact();
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-### 4. Track Custom Event
-
-If you want to track custom events, the trackCustomEvent method should be used, where the eventName parameter is required, but the `eventAttributes` are optional.
-
-```javascript
-async trackCustomEvent() {
-  let eventName = "customEventName";
-  let eventAttributes = {
-    "customEvent-key1": "customEvent-value1",
-    "customEvent-key2": "customEvent-value2",
-  }
-  try {
-    let result = await Emarsys.trackCustomEvent(eventName, eventAttributes);
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-### 5. Event Handler
-
-### iOS
-In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `didFinishLaunchingWithOptions` method of the `AppDelegate`.
-
-objective-c
-```objective-c
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-  //...  
-  [Emarsys setupWithConfig:config];
-  
-  UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
-  RNEmarsysEventHandler *rnEMSEventHandler = [RNEmarsysEventHandler allocWithZone: nil];
-  [rnEMSEventHandler setEventHandlers];
-
-  return YES;
-}
-```
-
-swift
-```swift
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-	//...
-	Emarsys.setup(config: config)
-	UNUserNotificationCenter.current().delegate = Emarsys.push
-	let rnEMSEventHandler = RNEmarsysEventHandler()
-	rnEMSEventHandler.setEventHandlers()
-	return true
-}
-```
-
-### Android
-In order to react to an event triggered by push notification or in-app message, you should add the `RNEmarsysEventHandler` as the handler of the Emarsys events in the `onCreate` method of the `MainApplication`.
-
-java
-```java
-public void onCreate() {
-  super.onCreate();
-  // ...
-  // Has to come after SoLoader.init and after Emarsys set up
-  RNEmarsysEventHandler eventHandler = RNEmarsysEventHandler.getInstance();
-  eventHandler.setEventHandlers();
-}
-```
-
-kotlin
-```kotlin
-override fun onCreate() {
   super.onCreate()
-  // ...
-  // Has to come after SoLoader.init and after Emarsys set up
+  //...
+  val config = EmarsysConfig(
+      application = this,
+      applicationCode = "EMSAA-00000", // your application code
+      merchantId = "XXXXXXXXXXXXX", // your predict merchant ID
+      verboseConsoleLoggingEnabled = true)
+  Emarsys.setup(config)
+
   val eventHandler = RNEmarsysEventHandler.getInstance()
   eventHandler.setEventHandlers()
+
+  createNotificationChannels()
+  //...
 }
 ```
 
-### setEventHandler
-Add `setEventHandler` to your `App.js` constructor.
-
-```javascript
-constructor() {
-  super();
-  Emarsys.setEventHandler(function (eventName, payload) {
-    showAlert(eventName, JSON.stringify(payload))
-  });
-}
-```
-
-## Push
-
-### 1. Set Push Token
+## Set Push Token
 
 ### Android
-The Emarsys SDK automatically handles setPushToken for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of MessagingService, please use the setPushToken() method, to set the pushToken.
+The Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of `MessagingService`, please use the `setPushToken()` method, to set the push token.
 
 ### iOS
-The pushToken has to be set natively when it arrives in `didRegisterForRemoteNotificationsWithDeviceToken` in the `AppDelegate`:
+The push token has to be set natively when it arrives in `didRegisterForRemoteNotificationsWithDeviceToken` in the `AppDelegate`:
 
 objective-c
 ```objective-c
@@ -372,34 +251,6 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
 }
 ```
 
-### 2. Clear Push Token
-
-If you want to remove pushToken for the Contact, please use clearPushToken() method.
-
-```javascript
-async clearPushToken() {
-  try {
-    let result = await Emarsys.push.clearPushToken();
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
-### 3. Get Push Token
-
-If you want to get the pushToken for the Contact, please use pushToken() method.
-
-```javascript
-async pushToken() {
-  try {
-    let pushToken = await Emarsys.push.pushToken();
-  } catch (e) {
-    console.log(e);
-  }
-}
-```
-
 ### 4. Rich Push Notifications
 
 ### iOS
@@ -408,7 +259,7 @@ Push notification could show media content and action buttons besides the title 
 
 1. Add a new Notification Service Extension target to your project.
 
-2. Add the EmarsysNotificationService to this target in the Podfile.
+2. Add the `EmarsysNotificationService` to this target in the `Podfile`.
 ```
 target 'Emarsys Sample' do
   pod 'EmarsysSDK'
@@ -419,11 +270,11 @@ target 'EMSNotificationService' do
 end
 ```
 
-3. Install pods with the pod install command in the workspace directory via terminal.
+3. Install pods with the `pod install` command in the iOS workspace directory via terminal.
 
 4. Open the `NotificationService.h` in the target, then:
-Import the <EmarsysNotificationService/EMSNotificationService.h>.
-Extend the class EMSNotificationService instead of UNNotificationServiceExtension.
+  - Import the <EmarsysNotificationService/EMSNotificationService.h>.
+  - Extend the class EMSNotificationService instead of UNNotificationServiceExtension.
 
 objective-c
 ```objective-c
@@ -466,13 +317,177 @@ override func application(_ application: UIApplication, didReceiveRemoteNotifica
     }
 ```
 
+## Geofence
+
+### iOS
+
+For the location permissions the applications `Info.plist` must be extended with the following keys:
+
+```javascript
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>AlwaysUsage is a must have for region monitoring (or some description of your choice)</string>
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>AlwaysUsage is a must have for region monitoring (or some description of your choice)</string>
+```
+Make sure that your app is requesting the required permissions from the user. To make it easier, you can call our `requestAlwaysAuthorization` method.
+
+### Android
+
+For the location permissions the applications `AndroidManifest.xml` must be extended with the following permissions:
+
+```javascript
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
+Make sure that your app is requesting the required permissions from the user. From Android 12, the `ACCESS_FINE_LOCATION` also needs the `ACCESS_COARSE_LOCATION` permission, since the user can now prevent applications from accessing the precise location of the phone. In response to this, both `android.permission.ACCESS_COARSE_LOCATION` and `android.permission.ACCESS_FINE_LOCATION` permissions are mandatory for geofences to work.
+
+#### Limitations
+
+From Android 12, when the `ACCESS_FINE_LOCATION` permission is granted to the Application, the geofencing will work as before. If only `ACCESS_COARSE_LOCATION` is granted, then we can't guarantee that the geofences will trigger at the correct times.
+
+> `Important Note:` Geofencing is disabled on devices, that does not have Google Play Services!
+
+
+
+# React Native Integration
+
+## Usage
+```javascript
+import Emarsys from "react-native-emarsys-wrapper";
+```
+
+## Contact Management
+
+### 2. Set Contact
+
+**The `setContactFieldId` should not be set to `3` (email). In order to prevent your customers' personal data (PII) being stored in our cloud infrastructure, we require use of unique, non-guessable and immutable contact identifiers. Customer ID's are considered secure. Salted email hash is no longer supported for new Mobile Engage implementations. To make sure the behavioural tracking is cross devices (i.e. mobile and web), the Web Extend contact ID should also use Customer ID and match that used on mobile.**
+
+After the application setup is finished, you can use `setContact` method to identify the user with `contactFieldId` and `contactFieldValue`. Without `setContact` all events will be tracked as anonymous usage. 
+
+```javascript
+async setContact() {
+  let contactFieldId = 100010824;
+  let contactFieldValue = "7c3df9f3";
+
+  try {
+    let result = await Emarsys.setContact(contactFieldId, contactFieldValue);
+  } catch (e) {
+    console.log(e);
+  }
+}
+```
+
+### 3. Clear Contact
+
+When the user signs out, we should use the `clearContact` method. The method is going to automatically log in an anonymous user instead of the one leaving.
+
+> `Note`
+>
+> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
+
+```javascript
+async clearContact() {
+  try {
+    let result = await Emarsys.clearContact();
+  } catch (e) {
+    console.log(e);
+  }
+}
+```
+
+## Tracking Custom Events
+
+If you want to track custom events, the trackCustomEvent method should be used, where the eventName parameter is required, but the `eventAttributes` are optional.
+
+```javascript
+async trackCustomEvent() {
+  let eventName = "customEventName";
+  let eventAttributes = {
+    "customEvent-key1": "customEvent-value1",
+    "customEvent-key2": "customEvent-value2",
+  }
+  try {
+    let result = await Emarsys.trackCustomEvent(eventName, eventAttributes);
+  } catch (e) {
+    console.log(e);
+  }
+}
+```
+
+## Event Handler
+
+Add `setEventHandler` to your `App.js` constructor.
+
+```javascript
+constructor() {
+  super();
+  Emarsys.setEventHandler(function (eventName, payload) {
+    showAlert(eventName, JSON.stringify(payload))
+  });
+}
+```
+
+## Push
+
+### 1. Set Push Token
+
+The push token is automatically handled by the native integration. No additional implementation is required.
+
+If needed, you can manually update the token calling `setPushToken()`:
+```javascript
+async setPushToken() {
+  try {
+    let result = await Emarsys.push.setPushToken(deviceToken);
+  } catch (e) {
+    console.log(e);
+  }
+}
+```
+
+> [!CAUTION]  
+> If your app is already live and you add the Emarsys SDK, existing installations will not be opted in automatically.
+> 
+> You must retrieve the existing push tokens and set them mannualy:
+> - **Android:** via Firebase Cloud Messaging
+> - **iOS:** via APNs registration
+
+### 2. Clear Push Token
+
+If you want to remove the push token for the contact, please use `clearPushToken()` method.
+
+```javascript
+async clearPushToken() {
+  try {
+    let result = await Emarsys.push.clearPushToken();
+  } catch (e) {
+    console.log(e);
+  }
+}
+```
+
+### 3. Get Push Token
+
+If you want to get the push token for the contact, please use `pushToken()` method.
+
+```javascript
+async pushToken() {
+  try {
+    let pushToken = await Emarsys.push.pushToken();
+  } catch (e) {
+    console.log(e);
+  }
+}
+```
+
 ## InApp
 
 ### 1. Overlay InApp
 
 #### 1.1. Pause
 
-When a critical activity starts and should not be interrupted by InApp, use pause to pause InApp messages.
+When a critical activity starts and should not be interrupted by in-app, use `pause()` to pause in-app messages.
 
 ```javascript
 async pause() {
@@ -486,7 +501,7 @@ async pause() {
 
 #### 1.2. Resume
 
-In order to show in-app messages after being paused, use the resume method.
+In order to show in-app messages after being paused, use the `resume()` method.
 
 ```javascript
 async resume() {
@@ -524,7 +539,7 @@ Create the view with component `Emarsys.InlineInAppView`.
 
 #### 2.1. Load InApp
 
-In order to load the inline in-app, `loadInApp` must be called with the corresponding viewId.
+In order to load the inline in-app, `loadInApp(<String>)` must be called with the corresponding viewId.
 
 ```javascript
 this.inlineInAppView.current.loadInApp('view-id')
@@ -536,11 +551,11 @@ We won't go into the details to introduce how Predict works, and what its capabi
 
 ### 1. Initialization
 
-To use the Predict functionality you have to setup your merchantId during the initialization of the SDK. In order to track Predict events, you can use the methods available on our Predict interface.
+To use the Predict functionality you have to setup your `merchantId` during the initialization of the SDK. In order to track Predict events, you can use the methods available on our Predict interface.
 
 ### 2. Track Cart
 
-When you want to track the cart items in the basket, you can call the trackCart method with a list of CartItems. CartItem is an interface that can be used in your application for your own CartItems and then simply use the same items with the SDK.
+When you want to track the cart items in the basket, you can call the `trackCart()` method with a list of `CartItem`. `CartItem` is an interface that can be used in your application for your own `CartItem` and then simply use the same items with the SDK.
 
 ```javascript
 async trackCart() {
@@ -578,7 +593,7 @@ async trackEmptyCart() {
 
 ### 3. Track Purchase
 
-To report a purchase event, you should call trackPurchase with the items purchased and with an orderId.
+To report a purchase event, you should call `trackPurchase()` with the items purchased and with an `orderId`.
 
 ```javascript
 async trackPurchase() {
@@ -618,7 +633,7 @@ async trackEmptyPurchase() {
 
 ### 4. Track Item View
 
-If an item was viewed, use the trackItemView method with an itemId as required parameter.
+If an item was viewed, use the `trackItemView()` method with an `itemId` as required parameter.
 
 ```javascript
 async trackItemView() {
@@ -634,7 +649,7 @@ async trackItemView() {
 
 ### 5. Track Category View
 
-When the user navigates between the categories, you should call trackCategoryView in every navigation. Be aware to send categoryPath in the required format. Please visit Predict's documentation for more information.
+When the user navigates between the categories, you should call `trackCategoryView()` in every navigation. Be aware to send `categoryPath` in the required format. Please visit Predict's documentation for more information.
 
 ```javascript
 async trackCategoryView() {
@@ -650,7 +665,7 @@ async trackCategoryView() {
 
 ### 6. Track Search Term
 
-To report search terms entered by the contact, use trackSearchTerm method.
+To report search terms entered by the contact, use `trackSearchTerm()` method.
 
 ```javascript
 async trackSearchTerm() {
@@ -666,7 +681,7 @@ async trackSearchTerm() {
 
 ### 7. Track Tag
 
-To track custom tags, use the trackTag method, where, the eventName parameter is required, but the tagAttributes is optional.
+To track custom tags, use the `trackTag()` method, where, the `eventName` parameter is required, but the `tagAttributes` is optional.
 
 ```javascript
 async trackTag() {
@@ -725,23 +740,23 @@ async recommendProducts() {
 > For more information of the recommender logics, please visit [documentation](https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation").
 
 The currently supported logics are:
-- SEARCH - based on searchTerm
-- CART - based on cartItems
-- RELATED - based on itemViewId
-- CATEGORY - based on categoryPath
-- ALSO_BOUGHT - based on itemViewId
-- POPULAR - based on categoryPath
-- PERSONAL - based on current browsing and activity
-- HOME - based on most recent browsing behaviour
+- `SEARCH` - based on `searchTerm`
+- `CART` - based on `cartItems`
+- `RELATED` - based on `itemViewId`
+- `CATEGORY` - based on `categoryPath`
+- `ALSO_BOUGHT` - based on `itemViewId`
+- `POPULAR` - based on `categoryPath`
+- `PERSONAL` - based on current browsing and activity
+- `HOME` - based on most recent browsing behaviour
 
 #### 8.2 Logic options
 
 This is an optional parameter.
 
 Either `query`, `cartItems`, or `variants`
-- query - Query string extends recommended logics. For logics: SEARCH, RELATED, CATEGORY, ALSO_BOUGHT, POPULAR
-- cartItems - Array of cartItems, can be empty. For logic: CART
-- variants - Array of variants. For logics: HOME, PERSONAL
+- `query` - Query string extends recommended logics. For logics: `SEARCH`, `RELATED`, `CATEGORY`, `ALSO_BOUGHT`, `POPULAR`
+- `cartItems` - Array of `cartItems`, can be empty. For logic: `CART`
+- `variants` - Array of `variants`. For logics: `HOME`, `PERSONAL`
 
 ```javascript
 let logicOptions = {
@@ -771,21 +786,21 @@ let logicOptions = {
 
 This is an optional parameter.
 
-- availabilityZone - You can personalize the recommendation further by setting the availabilityZones parameter of the recommendation, to only recommend the locally available products. This is an optional parameter.
-- limit - You can limit the number of recommended products received by defining a limit. This is an optional parameter, by default its value is 5.
-- filters - You can filter product recommendations with the SDK by building RecommendationFilters. This is an optional parameter.
-    - type - There are two types of filters: exclude or include.
-    - field - String extends Type of recommended logics.
-    - comparison - In every case there are four types of comparators you can use to compare your chosen field to expectations:
-        - is - checking if the field is matching the value.
-        - in - any of the values has a match with the field.
-        - has - One of the field values is equal to expectation value (applicable only to fields containing multiple values).
-        - overlaps - One or more of the field values are found in expectation values (applicable only to fields containing multiple values).
-    - expectations - String/Array of strings extends Comparison of recommended logics.
+- `availabilityZone` - You can personalize the recommendation further by setting the `availabilityZone` parameter of the recommendation, to only recommend the locally available products. This is an optional parameter.
+- `limit` - You can limit the number of recommended products received by defining a `limit`. This is an optional parameter, by default its value is 5.
+- `filters` - You can filter product recommendations with the SDK by building `RecommendationFilters`. This is an optional parameter.
+    - `type` - There are two types of filters: `exclude` or `include`.
+    - `field` - String extends Type of recommended logics.
+    - `comparison` - In every case there are four types of comparators you can use to compare your chosen field to expectations:
+        - `is` - checking if the field is matching the value.
+        - `in` - any of the values has a match with the field.
+        - `has` - One of the field values is equal to expectation value (applicable only to fields containing multiple values).
+        - `overlaps` - One or more of the field values are found in expectation values (applicable only to fields containing multiple values).
+    - `expectations` - String/Array of strings extends Comparison of recommended logics.
 
 ### 9. Track Recommendation Click
 
-The Emarsys SDK doesn't track automatically recommendationClicks, so you have to call manually trackRecommendationClick when an interaction happens with any of the recommended products.
+The Emarsys SDK doesn't track automatically `recommendationClicks`, so you have to call manually `trackRecommendationClick()` when an interaction happens with any of the recommended products.
 
 ```javascript
 async trackRecommendationClick() {
@@ -826,7 +841,7 @@ async trackRecommendationClick() {
 
 ## DeepLink
 
-In order to track email link clicks that open the application directly with the Emarsys SDK, you need to call trackDeepLink.
+In order to track email link clicks that open the application directly with the Emarsys SDK, you need to call `trackDeepLink`.
 
 ### 1. Track Deep Link
 ```javascript
@@ -840,11 +855,11 @@ async trackDeepLink(url) {
 ```
 
 
-## ApplicationCode and merchantId change
+## Config
 
 ### 1. Change ApplicationCode
 
-Emarsys SDK now provides a solution for applicationCode and merchantId change in a convenient way, without restarting the SDK.
+Emarsys SDK provides a solution for `applicationCode` change in a convenient way, without restarting the SDK.
 
 ```javascript
 async changeApplicationCode() {
@@ -859,6 +874,9 @@ async changeApplicationCode() {
 ```
 
 ### 2. Change MerchantId
+
+Emarsys SDK provides a solution for `merchantId` change in a convenient way, without restarting the SDK.
+
 ```javascript
 async changeMerchantId() {
   let merchantId = "merchantId";
@@ -873,7 +891,7 @@ async changeMerchantId() {
 
 ### 3. Get ApplicationCode
 
-Provides what is the actual applicationCode set in the SDK.
+Provides what is the actual `applicationCode` set in the SDK.
 
 ```javascript
 async getApplicationCode() {
@@ -887,7 +905,7 @@ async getApplicationCode() {
 
 ### 4. Get MerchantId
 
-Provides what is the actual merchantId set in the SDK.
+Provides what is the actual `merchantId` set in the SDK.
 
 ```javascript
 async getMerchantId() {
@@ -901,7 +919,7 @@ async getMerchantId() {
 
 ### 5. Get ContactFieldId
 
-Provides what is the actual contactFieldId set in the SDK.
+Provides what is the actual `contactFieldId` set in the SDK.
 
 ```javascript
 async getContactFieldId() {
@@ -915,7 +933,7 @@ async getContactFieldId() {
 
 ### 6. Get HardwareId
 
-Provides what is the actual hardwareId set in the SDK.
+Provides what is the actual `hardwareId` set in the SDK.
 
 ```javascript
 async getHardwareId() {
@@ -929,7 +947,7 @@ async getHardwareId() {
 
 ### 7. Get LanguageCode
 
-Provides what is the actual languageCode set in the SDK.
+Provides what is the actual language code set in the SDK.
 
 ```javascript
 async getLanguageCode() {
@@ -943,7 +961,7 @@ async getLanguageCode() {
 
 ### 8. Get SdkVersion
 
-Provides what is the actual sdkVersion in the SDK.
+Provides what is the actual sdk version in the SDK.
 
 ```javascript
 async getSdkVersion() {
@@ -960,7 +978,7 @@ async getSdkVersion() {
 
 ### 1. Fetch Messages
 
-In order to receive the message Inbox content, you can use the `fetchMessages` method.
+In order to receive the message Inbox content, you can use the `fetchMessages()` method.
 
 ```javascript
 async fetchMessages() {
@@ -973,7 +991,7 @@ async fetchMessages() {
 ```
 
 ### 2. Message Tag
-Tags are to be used to set the status of the inbox message, e.g. opened, seen etc. There are 6 tags in total and the details are confirmed in the table below. App developers can add the tags seen, opened, pinned and deleted. It is important to note all the tags though as they will be included in the message payload in the SDK Tag field. Depending on the tag included in the message, the message could be handled differently by the app. An example would be that messages tagged with "high" (for High Priority) could be visible flagged/highlighted by the contact.
+Tags are to be used to set the status of the inbox message, e.g. opened, seen etc. There are 6 tags in total and the details are confirmed in the table below. App developers can add the tags `seen`, `opened`, `pinned` and `deleted`. It is important to note all the tags though as they will be included in the message payload in the SDK tag field. Depending on the tag included in the message, the message could be handled differently by the app. An example would be that messages tagged with `high` (for High Priority) could be visible flagged/highlighted by the contact.
 
 
 > [!WARNING]  
@@ -990,7 +1008,7 @@ Tags are to be used to set the status of the inbox message, e.g. opened, seen et
 
 #### 2.1 Add Tag
 
-To label a message with a tag, you can use `addTag` method. (for example: "OPENED", "SEEN" etc)
+To label a message with a tag, you can use `addTag()` method. (for example: `OPENED`, `SEEN` etc)
 
 ```javascript
 async addTag() {
@@ -1006,7 +1024,7 @@ async addTag() {
 
 #### 2. Remove Tag
 
-To remove a label from a message, you can use `removeTag` method.
+To remove a label from a message, you can use `removeTag()` method.
 
 ```javascript
 async removeTag() {
@@ -1022,7 +1040,7 @@ async removeTag() {
 
 ## Geofence
 
-Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region (represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
+Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region (represented by latitude, longitude and radius) EmarsysSDK fires a custom event which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
 
 ### Currently supported triggers
 
@@ -1042,43 +1060,11 @@ Note
 > ### Android
 > We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen. Based on the Android documentation only 100 geofences/app can be used
 
-### Requirements
-
-### iOS
-
-For the location permissions the applications Info.plist must be extended with the following keys:
-
-```javascript
-<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-<string>AlwaysUsage is a must have for region monitoring (or some description of your choice)</string>
-<key>NSLocationWhenInUseUsageDescription</key>
-<string>AlwaysUsage is a must have for region monitoring (or some description of your choice)</string>
-```
-Make sure that your app is requesting the required permissions from the user. To make it easier, you can call our `requestAlwaysAuthorization` method.
-
-### Android
-
-For the location permissions the applications AndroidManifest.xml must be extended with the following permissions:
-
-```javascript
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-```
-
-Make sure that your app is requesting the required permissions from the user. From Android 12, the `ACCESS_FINE_LOCATION` also needs the `ACCESS_COARSE_LOCATION` permission, since the user can now prevent applications from accessing the precise location of the phone. In response to this, both `android.permission.ACCESS_COARSE_LOCATION` and `android.permission.ACCESS_FINE_LOCATION` permissions are mandatory for geofences to work.
-
-#### Limitations
-
-From Android 12, when the `ACCESS_FINE_LOCATION` permission is granted to the Application, the geofencing will work as before. If only `ACCESS_COARSE_LOCATION` is granted, then we can't guarantee that the geofences will trigger at the correct times.
-
-> `Important Note:` Geofencing is disabled on devices, that does not have Google Play Services!
-
 ### 1. Request Always Authorization
 
 > Only available for iOS
 
-The `requestAlwaysAuthorization` method is responsible for asking the required permissions from the user. Calling this method is not necessary, if your app already asked the user for the permissions.
+The `requestAlwaysAuthorization()` method is responsible for asking the required permissions from the user. Calling this method is not necessary, if your app already asked the user for the permissions.
 
 
 ```javascript
@@ -1093,7 +1079,7 @@ async requestAlwaysAuthorization() {
 
 ### 2. Enable
 
-The `enable` method is responsible for the activation of this feature
+The `enable()` method is responsible for the activation of this feature
 
 ```javascript
 async enable() {
@@ -1107,7 +1093,7 @@ async enable() {
 
 ### 3. Disable
 
-The `disable` method is responsible for disabling this feature
+The `disable()` method is responsible for disabling this feature
 
 ```javascript
 async disable() {
@@ -1121,7 +1107,7 @@ async disable() {
 
 ### 4. Is Enabled
 
-The `isEnabled` method returns if the geofencing is currently enabled or not
+The `isEnabled()` method returns if the geofencing is currently enabled or not
 
 ```javascript
 async isEnabled() {
@@ -1135,7 +1121,7 @@ async isEnabled() {
 
 ### 5. Set Initial Enter Trigger Enabled
 
-When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with `Enter` type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
+When `initialEnterTriggerEnabled()` is `true`, Emarsys SDK will trigger all the affected geofences with `Enter` type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
 
 ```javascript
 async setInitialEnterTriggerEnabled() {
@@ -1149,7 +1135,7 @@ async setInitialEnterTriggerEnabled() {
 
 ### 6. Registered Geofences
 
-You can access the registered geofences from the device using the registeredGeofences method.
+You can access the registered geofences from the device using the `registeredGeofences()` method.
 
 ```javascript
 async registeredGeofences() {
