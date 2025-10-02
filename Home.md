@@ -5,28 +5,20 @@
 - [Native Integration](#native-integration)
   - [Setup](#setup)
     - [iOS](#ios)
-      - [SDK Initialisation](#sdk-initialisation)
     - [Android](#android)
-      - [Firebase](#firebase)
-      - [Emarsys SDK dependency](#emarsys-sdk-dependency)
-      - [Messaging service](#messaging-service)
-      - [SDK Initialisation](#sdk-initialisation-1)
-  - [Set Push Token](#set-push-token)
+  - [Push](#push)
     - [Android](#android-1)
     - [iOS](#ios-1)
-    - [4. Rich Push Notifications](#4-rich-push-notifications)
-    - [iOS](#ios-2)
-    - [5. Silent Push](#5-silent-push)
-    - [iOS](#ios-3)
+    - [Rich Push Notifications](#rich-push-notifications)
+    - [Silent Push](#silent-push)
   - [Geofence](#geofence)
     - [iOS](#ios-4)
     - [Android](#android-2)
-      - [Limitations](#limitations)
 - [React Native Integration](#react-native-integration)
   - [Usage](#usage)
   - [Contact Management](#contact-management)
-    - [2. Set Contact](#2-set-contact)
-    - [3. Clear Contact](#3-clear-contact)
+    - [1. Set Contact](#1-set-contact)
+    - [2. Clear Contact](#2-clear-contact)
   - [Tracking Custom Events](#tracking-custom-events)
   - [Event Handler](#event-handler)
   - [Push](#push)
@@ -227,7 +219,7 @@ override fun onCreate() {
 }
 ```
 
-## Set Push Token
+## Push
 
 ### Android
 The Emarsys SDK automatically handles `setPushToken` for the device and it is recommended to leave this to the SDK. However if you have your custom implementation of `MessagingService`, please use the `setPushToken()` method, to set the push token.
@@ -251,7 +243,7 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
 }
 ```
 
-### 4. Rich Push Notifications
+### Rich Push Notifications
 
 ### iOS
 
@@ -294,7 +286,7 @@ class NotificationService: EMSNotificationService {
 }
 ```
 
-### 5. Silent Push
+### Silent Push
 
 ### iOS
 
@@ -360,7 +352,7 @@ import Emarsys from "react-native-emarsys-wrapper";
 
 ## Contact Management
 
-### 2. Set Contact
+### 1. Set Contact
 
 **The `setContactFieldId` should not be set to `3` (email). In order to prevent your customers' personal data (PII) being stored in our cloud infrastructure, we require use of unique, non-guessable and immutable contact identifiers. Customer ID's are considered secure. Salted email hash is no longer supported for new Mobile Engage implementations. To make sure the behavioural tracking is cross devices (i.e. mobile and web), the Web Extend contact ID should also use Customer ID and match that used on mobile.**
 
@@ -379,7 +371,7 @@ async setContact() {
 }
 ```
 
-### 3. Clear Contact
+### 2. Clear Contact
 
 When the user signs out, we should use the `clearContact` method. The method is going to automatically log in an anonymous user instead of the one leaving.
 
