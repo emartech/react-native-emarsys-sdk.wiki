@@ -97,7 +97,8 @@ objective-c
     [builder setMobileEngageApplicationCode:@<APPLICATION_CODE>]; // your application code
     [builder setMerchantId:@<MERCHANT_ID>];  // your predict merchant ID
   }];
-	
+  [Emarsys setupWithConfig:config];
+
   // enable the SDK to automatically handle the arrived push messages
   UNUserNotificationCenter.currentNotificationCenter.delegate = [Emarsys push];
 
@@ -129,7 +130,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
   let rnEMSEventHandler = RNEmarsysEventHandler()
   rnEMSEventHandler.setEventHandlers()
-	//...
+  //...
   return true
 }
 ```
