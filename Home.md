@@ -510,6 +510,11 @@ async resume() {
 
 In-App message, that takes place in the application's view hierarchy. Multiple inline in-app components are allowed in one screen.
 
+#### ⚠️ Known issue: React Native New Architecture
+
+Inline in-app view is not compatible with React Native's [New Architecture](https://reactnative.dev/docs/the-new-architecture/landing-page) (Fabric / Turbo) introduced in React Native 0.68+.  
+This implementation is based on the legacy native UI system and **will not be updated to support the New Architecture**.
+
 Create the view with component `Emarsys.InlineInAppView`.
 
 ```javascript
