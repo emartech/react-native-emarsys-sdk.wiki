@@ -80,7 +80,7 @@
 Emarsys SDK setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
 
 ### iOS
-Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
+Please, follow the steps on the Emarsys SDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
 
 > :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys SDK imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
 
