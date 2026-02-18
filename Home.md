@@ -5,7 +5,12 @@
 - [Native Integration](#native-integration)
   - [Setup](#setup)
     - [iOS](#ios)
+      - [SDK Initialisation](#sdk-initialisation)
     - [Android](#android)
+      - [Firebase](#firebase)
+      - [Emarsys SDK dependency](#emarsys-sdk-dependency)
+      - [Messaging service](#messaging-service)
+      - [SDK Initialisation](#sdk-initialisation-1)
   - [Push](#push)
     - [Android](#android-1)
     - [iOS](#ios-1)
@@ -72,12 +77,12 @@
 # Native Integration
 
 ## Setup
-Emarsys setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
+Emarsys SDK setup should be implemented nativity to ensure `setup` method is the first thing to be called. 
 
 ### iOS
 Please, follow the steps on the EmarsysSDK [documentation](https://github.com/emartech/ios-emarsys-sdk#1-installation-with-cocoapods) to install the SDK in your iOS project.
 
-> :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
+> :warning: **If you are using RN version 0.62 or higher**: Make sure to place Emarsys SDK imports outside `#ifdef FB_SONARKIT_ENABLED` condition!
 
 #### SDK Initialisation
 
@@ -997,12 +1002,12 @@ Tags are to be used to set the status of the inbox message, e.g. opened, seen et
 
 | Tag Name | Tag | Description | Where it can be added
 |  -----  |  -----  | ----- | -----
-| High Priority | high | Marketer setting of high priority message. You can activate this tag from your inbox-campaign by ticking the relevant  [checkbox](https://help.emarsys.com/hc/en-us/articles/360012441317-end-user-guides-mobile-engage-inbox-campaigns). Your developers have to graphically represent this setting in the app inbox. | Emarsys UI |
-| Cancelled | cancelled | Marketer cancelled the message. This tag is automatically added to your inbox campaign when you [recall](https://help.emarsys.com/hc/en-us/articles/360012441317-end-user-guides-mobile-engage-inbox-campaigns) it. | Emarsys UI
+| High Priority | high | Marketer setting of high priority message. You can activate this tag from your inbox-campaign by ticking the relevant  [checkbox](https://help.emarsys.com/hc/en-us/articles/360012441317-end-user-guides-mobile-engage-inbox-campaigns). Your developers have to graphically represent this setting in the app inbox. | SAP Engagement Cloud system |
+| Cancelled | cancelled | Marketer cancelled the message. This tag is automatically added to your inbox campaign when you [recall](https://help.emarsys.com/hc/en-us/articles/360012441317-end-user-guides-mobile-engage-inbox-campaigns) it. | SAP Engagement Cloud system
 | Seen | seen | Inbox messages visible in the app inbox but not opened | Mobile App via the SDK
 | Opened | opened | Messages opened on the app | Mobile App via the SDK
 | Pinned | pinned | Messages that are pinned as favourite by the contact | Mobile App via the SDK
-| Deleted | deleted | Messages that are deleted in the app UI | Both Emarsys UI and/or Mobile App via the SDK
+| Deleted | deleted | Messages that are deleted in the app UI | Both SAP Engagement Cloud system and/or Mobile App via the SDK
 
 #### 2.1 Add Tag
 
